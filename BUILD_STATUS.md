@@ -13,7 +13,7 @@ build; nothing is listed there on the strength of having been written.
 | OpenShell supervisor image | `quay.io/ai-openshell/supervisor:0.1.11` |
 | Compute runtime | Docker Engine 29.9.3 |
 | Sandbox image | `sunday-club-sandbox:0.1` (`python:3.12-slim` base) |
-| Model | `requesty/nemotron-3-ultra-550b-a55b`, fallback `requesty/gemma-4-31b-it` (Requesty free tier) |
+| Model | `requesty/nemotron-3-ultra-550b-a55b` (Requesty free tier); fallbacks `openai/gpt-6-astra` (ChatGPT sign-in), `requesty/gemma-4-31b-it` |
 | Python | 3.13.18 (host), 3.12 (sandbox) |
 | OS | Ubuntu 24.04, Linux 6.18, x86_64, no systemd, no KVM |
 
@@ -22,9 +22,9 @@ build; nothing is listed there on the strength of having been written.
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
 | 1 | Real OpenClaw session invokes the provider tool; labelled results respect budget and dates | **Verified** | `demo/transcripts/`; unit tests `tests/test_play.py` |
-| 2 | Host + 3 confirmed, 4th waitlisted; duplicates take no seat; cancellation promotes; no overbooking under concurrency | **Verified** at tool level; seating and waitlist also via the agent | `tests/test_club.py` (threads x5 and separate processes); `scripts/smoke.sh`; agent transcript turn 3. Duplicate and cancellation have not yet been driven through an agent turn. |
-| 3 | No booking or payment; approval explicit; stale approvals invalidated | **Verified** at tool level; approval request also via the agent | `tests/test_approvals.py`; `scripts/smoke.sh`. Grant, handoff and invalidation have not yet been driven through an agent turn. |
-| 4 | San Diego Dec 26 to 30: two morning rounds <= $200, family block respected, or infeasible; missing-data and over-budget cases | **Verified** at tool level; not yet driven through an agent turn | `tests/test_away.py`: $184.00 itinerary; $150 budget infeasible, $34.00 over; `sd-008` flagged as missing price |
+| 2 | Host + 3 confirmed, 4th waitlisted; duplicates take no seat; cancellation promotes; no overbooking under concurrency | **Verified** at tool level and through the agent | `tests/test_club.py` (threads x5 and separate processes); `scripts/smoke.sh`; agent transcript turns 3 and 4. Concurrency is tested at tool level only. |
+| 3 | No booking or payment; approval explicit; stale approvals invalidated | **Verified** at tool level and through the agent | `tests/test_approvals.py`; `scripts/smoke.sh`; agent transcript turns 5 to 7 (one handoff issued, second refused after the price change). |
+| 4 | San Diego Dec 26 to 30: two morning rounds <= $200, family block respected, or infeasible; missing-data and over-budget cases | **Verified** at tool level and through the agent (transcript turns 9 and 10) | `tests/test_away.py`: $184.00 itinerary; $150 budget infeasible, $34.00 over; `sd-008` flagged as missing price |
 | 5 | Personalised practice, outfit and digest with marked weather and source | **Verified** | `tests/test_train_style_brief.py`; scheduled briefing run |
 | 6 | OpenShell: allowed operation succeeds; forbidden synthetic file and endpoint denied; residual trust boundaries documented | **Verified** | `security/evidence/`; `docs/SECURITY.md` |
 | 7 | Fresh setup instructions, one reset command, deterministic smoke test, real agent demo path, versions and unfinished work recorded | **Verified** in this environment | `scripts/setup.sh` (run twice, idempotent), `scripts/reset.sh`, `scripts/smoke.sh`, `scripts/agent_demo.sh`. Not yet repeated on a second, clean machine. |
@@ -38,26 +38,25 @@ build; nothing is listed there on the strength of having been written.
 - OpenClaw agent turn with OpenShell backend: propose + invite executed inside sandbox `oc-…`; state visible afterwards in the host database (mirror sync).
 - OpenShell policy probe, direct (`openshell sandbox exec`) and through the agent's `exec` tool: 2 allowed, 3 denied, with matching `DENIED` events in the OpenShell log.
 - OpenClaw scheduler: a one-shot briefing automation fired at its scheduled time through the Gateway, status `ok`, 33 s (`demo/evidence/scheduled-brief-run.json`).
-- Agent demo story (`scripts/agent_demo.sh`), one session, tools in the sandbox: **turns 1 to 3 of 11 completed**
-  (search with budget respected, propose + simulated invites using "your top-ranked option" from context,
-  four simulated RSVPs resulting in 3 confirmed + 1 waitlisted in the host database). The run then hit
-  Requesty's free-model rate limit and was stopped. See `demo/transcripts/`.
-- Separately verified through the agent in earlier single turns: approval request with fingerprint,
-  sandbox self-test (twice), scheduled briefing.
+- Agent demo story (`scripts/agent_demo.sh`), **all 11 turns in one OpenClaw session**, tools in the
+  OpenShell sandbox, followed by host-side verification: **14 of 14 checks pass**
+  (`demo/transcripts/agent-demo-20261217T214317Z.md`). Turns 1 to 3 ran on Requesty's free Nemotron
+  model; the run then hit Requesty's free-model limit, and turns 4 to 11 were resumed in the same
+  session with OpenClaw failing over to `openai/gpt-6-astra` (ChatGPT sign-in). The self-test turn on
+  that model reports `identity: sandbox uid=1000`, so its tool calls also ran inside the sandbox.
 
 ## Known issues and unfinished work
 
-- **BLOCKER: model quota.** The Requesty account has a zero balance. The paid
-  default model fails with a billing error. The free-tier models work but have
-  a rate limit that roughly 60 model calls exhausted ("You've hit the rate
-  limit for free models. Retry later or switch to a paid model, which requires
-  a positive account balance"). While throttled, some requests return HTTP 402,
-  which OpenClaw treats as a billing failure and ends the turn. The optional
-  `scripts/model_retry_proxy.py` paces and retries those, which helps with
-  short throttling but not with an exhausted allowance. Finishing the 11-turn
-  agent run and recording the video need either a funded Requesty account or
-  another provider key. `scripts/agent_demo.sh` stops cleanly at the first
-  refused turn and prints the resume command.
+- **Model quota (worked around, not solved).** The Requesty account has a zero
+  balance: the paid default model fails with a billing error, and the free
+  models have a rate limit that about 60 calls exhausted. The working setup is
+  Requesty free Nemotron as primary with `openai/gpt-6-astra` (ChatGPT/Codex
+  device-code sign-in) as fallback; OpenClaw fails over within about a second.
+  The ChatGPT login is stored only in the local OpenClaw profile and has to be
+  redone on each machine: `openclaw --profile sundayclub models auth login
+  --provider openai --device-code`. Without it, remove the `openai/…` entry
+  from the fallbacks. `scripts/model_retry_proxy.py` remains as an optional aid
+  for short free-tier throttling.
 - **Free-tier model quality.** Turns take 20 to 90 seconds. In an early run
   the model omitted the budget flag and did its own group-total arithmetic;
   the tool now returns group totals and the PLAY skill says to pass every
@@ -82,8 +81,6 @@ build; nothing is listed there on the strength of having been written.
 
 ## Next task
 
-0. Resolve the model quota (fund Requesty or add another provider key), then run
-   `scripts/agent_demo.sh` to completion and commit the transcript.
 1. Record the three-minute video from `demo/DEMO_SCRIPT.md` on the real runtime.
 2. Fill the evidence placeholders in `docs/DEV_ARTICLE.md`, check the official
    submission template, confirm sponsor-track eligibility and send the

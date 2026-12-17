@@ -11,4 +11,6 @@ export OPENSHELL_TELEMETRY_ENABLED="${OPENSHELL_TELEMETRY_ENABLED:-false}"
 sc() { (cd "$REPO/workspace" && python3 -m sunday_club.cli "$@"); }
 clean() { sed -e 's/\x1b\[[0-9;]*m//g' | grep -v -e 'agent-proxy' -e 'agent-db' -e '\[memory\]' \
   -e 'project-memory' -e 'no token usage' -e 'telemetry' -e 'README.md for per-tool' \
-  -e 'allowed officially serves' -e '\[trajectory\]' -e 'agents/agent-command' || true; }
+  -e 'allowed officially serves' -e '\[trajectory\]' -e 'agents/agent-command' -e 'provider-transport-fetch' \
+  -e 'provider-error' -e 'agent/embedded' -e 'model-fallback' -e 'Deprecation' -e 'trace-deprecation' \
+  -e 'config/billing-route' -e 'service state and config paths' || true; }

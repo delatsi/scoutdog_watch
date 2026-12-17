@@ -27,7 +27,7 @@ if [ "$FROM" = "1" ]; then
     echo "- sandbox backend: $($OC config get agents.defaults.sandbox.backend 2>/dev/null | clean | tail -1)"
     echo "- session: $SESSION (one session for every turn)"
     echo "- All golf data is FIXTURE data; all invitations are SIMULATED."; } > "$OUT"
-else
+elif [ "$FROM" -le 11 ]; then
   printf '\n> Resumed at turn %s on %s in the same session.\n' "$FROM" "$STAMP" >> "$OUT"
 fi
 
@@ -79,7 +79,9 @@ checks.append(("confirmed = sam, alex, casey, devon (blair out, devon promoted)"
 checks.append(("blair cancelled, waitlist empty",
                [c["player"] for c in st.get("cancelled", [])] == ["blair"] and st.get("waitlist") == []))
 checks.append(("price updated to $75.00", ok and st["round"]["price_cents"] == 7500))
-checks.append(("approval invalidated after the price change", st.get("approval") == "invalidated"))
+ap = sc("approval", "status", "--round", "r1")
+checks.append(("after the price change no approval is valid for handoff (invalidated, or re-requested and pending)",
+               ap.get("valid_for_handoff") is False and ap.get("status") in ("invalidated", "pending")))
 acts = [e["action"] for e in sc("audit", "--limit", "300")["entries"]]
 for a in ("rsvp.promoted", "approval.approved", "handoff.issued", "approval.invalidated", "trip.saved"):
     checks.append((f"audit log has {a}", a in acts))

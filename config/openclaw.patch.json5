@@ -10,7 +10,9 @@
       skipBootstrap: true,
       model: {
         primary: "requesty/nemotron-3-ultra-550b-a55b",
-        fallbacks: ["requesty/gemma-4-31b-it"],
+        // openai/* needs `openclaw models auth login --provider openai --device-code`;
+        // remove it if you have not signed in.
+        fallbacks: ["openai/gpt-6-astra", "requesty/gemma-4-31b-it"],
       },
       // Every tool call runs in an OpenShell sandbox. "mirror" keeps the host
       // workspace as the source of truth, so SQLite state survives turns.

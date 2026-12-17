@@ -72,6 +72,8 @@ openshell status            # must say Connected
 
 # 3. A model. The demo uses Requesty's free-tier models.
 export REQUESTY_API_KEY=...   # see .env.example
+# Optional fallback using a ChatGPT plan (run after scripts/setup.sh):
+#   openclaw --profile sundayclub models auth login --provider openai --device-code
 
 # 4. Configure an isolated OpenClaw profile, build the sandbox image, seed data
 scripts/setup.sh
