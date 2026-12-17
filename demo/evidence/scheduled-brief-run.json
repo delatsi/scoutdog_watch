@@ -1,0 +1,37 @@
+{
+  "entries": [
+    {
+      "ts": 1797542947749,
+      "jobId": "5414b1cc-c00b-4244-b876-bc22e747a940",
+      "action": "finished",
+      "status": "ok",
+      "completionStatus": "succeeded",
+      "summary": "**Sunday Club Digest — 2026-12-17 (generated 2026-12-17 13:28 PDT)**\n\n**Summary**  \nUnconfirmed plan for Fixture Pines Golf Links (synthetic) on Sunday, 2026-12-20 at 08:00 AM PDT. 4 confirmed, 1 waitlisted. Owner approval not yet requested.\n\n**RSVPs**  \n- Confirmed (4/4): Sam (host), Alex, Blair, Casey  \n- Waitlisted: Devon  \n- No replies pending\n\n**Approval**  \nNot requested. The round cannot proceed to handoff until the owner grants approval on the exact plan.\n\n**Costs**  \nPer player: $72.00 (green fee $68.00 + fees $4.00)  \nGroup total (4 players): $288.00\n\n**Weather (FIXTURE — synthetic, not a forecast)**  \nLow 46 °F / High 56 °F, 55% rain chance, wind 16 mph, showers expected.\n\n**Practice Plan (RECOMMENDATION — not measured performance)**  \n40 minutes: 5 min warm-up stretch + half swings; 9 min driver fairway-finder drill (tight fairways); 9 min lag putting 25–45 ft (fast greens); 9 min gate/ladder putting 4–9 ft; 8 min wedge clock system 40/60/80 yd.\n\n**Outfit & Packing**  \nOutfit: grey long-sleeve base layer, charcoal stretch trousers, white waterproof spikeless shoes, wool beanie, packable wind vest.  \nPacking list: outfit items above + golf glove, sunscreen, water bottle, ball marker, extra towel.  \n⚠️ Gap: rain likely but no rain gear in inventory.\n\n**Trip**  \nNone planned.\n\n**Labels (repeated as required)**  \n- All tee times and weather are FIXTURE data (synthetic).  \n- Nothing has been booked or paid for.  \n- Invitations in this demo are simulated unless marked otherwise.",
+      "runId": "cron:5414b1cc-c00b-4244-b876-bc22e747a940:1797542914671:cron-slot-v1.WyIvcm9vdC8ub3BlbmNsYXctc3VuZGF5Y2x1Yi9jcm9uL2pvYnMuanNvbiIsIjU0MTRiMWNjLWMwMGItNDI0NC1iODc2LWJjMjJlNzQ3YTk0MCIsMTc5NzU0MjkxNDY1N10",
+      "runAtMs": 1797542914671,
+      "durationMs": 33078,
+      "model": "nemotron-3-ultra-550b-a55b",
+      "provider": "requesty",
+      "delivered": false,
+      "deliveryStatus": "not-requested",
+      "delivery": {
+        "intended": {
+          "channel": "last",
+          "to": null,
+          "source": "last"
+        },
+        "fallbackUsed": false,
+        "delivered": false
+      },
+      "sessionId": "6520716c-62ba-499d-af3b-832a22fd773c",
+      "sessionKey": "agent:main:cron:5414b1cc-c00b-4244-b876-bc22e747a940:run:6520716c-62ba-499d-af3b-832a22fd773c",
+      "tsIso": "2026-12-17T21:29:07.749+00:00",
+      "runAtIso": "2026-12-17T21:28:34.671+00:00"
+    }
+  ],
+  "total": 1,
+  "offset": 0,
+  "limit": 50,
+  "hasMore": false,
+  "nextOffset": null
+}

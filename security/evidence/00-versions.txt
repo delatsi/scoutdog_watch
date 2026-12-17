@@ -1,0 +1,10 @@
+# captured 2026-12-17T21:24:51Z
+OpenClaw 2026.12.14 (2b74bd8)
+openshell 0.1.11
+Server Status
+
+  Gateway: openshell
+  Server: https://127.0.0.1:17670
+  Status: Connected
+  Authentication: Authenticated (mTLS transport)
+  Version: 0.1.11

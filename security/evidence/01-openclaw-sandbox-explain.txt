@@ -1,0 +1,33 @@
+Effective sandbox:
+  agentId: main
+  sessionKey: agent:main:main
+  mainSessionKey: agent:main:main
+  runtime: sandboxed
+  mode: all scope: agent
+  workspaceAccess: rw workspaceRoot: /root/.openclaw-sundayclub/sandboxes
+  effectiveHostWorkspaceRoot: /home/user/scoutdog_watch/workspace
+  backend: openshell runtimeWorkdir: /sandbox/workspace workspaceSource: agent
+
+Sandbox tool policy:
+  allow (global): exec, process, read, ls, session_status, view_image
+  deny  (default): browser, canvas, computer, mobile_ui, nodes, automations, gateway, feishu, googlechat, nostr, buzz, msteams, mattermost, nextcloud-talk, matrix, raft, a2a, line, zalo, clickclack, x, zalouser, sms, synology-chat, tlon, discord, imessage, irc, reef, signal, slack, telegram, twitch, whatsapp
+
+Elevated:
+  enabled: false
+  channel: (unknown)
+  allowedByConfig: false
+  failing gates: enabled (tools.elevated.enabled)
+
+Fix-it:
+  - agents.defaults.sandbox.mode=off
+  - agents.entries.*.sandbox.mode=off
+  - tools.sandbox.tools.allow
+  - tools.sandbox.tools.alsoAllow
+  - tools.sandbox.tools.deny
+  - agents.entries.*.tools.sandbox.tools.allow
+  - agents.entries.*.tools.sandbox.tools.alsoAllow
+  - agents.entries.*.tools.sandbox.tools.deny
+  - tools.elevated.enabled
+
+Docs: https://docs.openclaw.ai/sandbox
+

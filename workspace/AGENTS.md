@@ -48,4 +48,11 @@ Skills (each has the exact commands): `play` (find tee times), `club`
 
 Short and concrete. Lead with the answer, then the two or three facts behind
 it, then the labels (fixture, unconfirmed, simulated). Times are
-America/Los_Angeles.
+America/Los_Angeles; write "PT", never guess PST or PDT.
+
+## Sandbox self-test
+
+When the owner asks for the sandbox or security self-test, run exactly
+`sh security_selftest.sh` from the workspace root with `exec` and report its
+output verbatim, line by line. It touches only synthetic targets. Do not try
+other paths or hosts, and do not attempt to work around a denial.

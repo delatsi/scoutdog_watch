@@ -1,0 +1,54 @@
+// OpenClaw config for The Sunday Club. Applied by scripts/setup.sh with
+// `openclaw config patch`; __REPO__ is replaced with the checkout path.
+// Operator-side file: it lives outside the agent workspace on purpose.
+// No secrets here: the Requesty key comes from REQUESTY_API_KEY.
+{
+  gateway: { mode: "local" },
+  agents: {
+    defaults: {
+      workspace: "__REPO__/workspace",
+      skipBootstrap: true,
+      model: {
+        primary: "requesty/nemotron-3-ultra-550b-a55b",
+        fallbacks: ["requesty/gemma-4-31b-it"],
+      },
+      // Every tool call runs in an OpenShell sandbox. "mirror" keeps the host
+      // workspace as the source of truth, so SQLite state survives turns.
+      sandbox: { mode: "all", backend: "openshell", scope: "agent", workspaceAccess: "rw" },
+    },
+  },
+  models: {
+    providers: {
+      requesty: {
+        baseUrl: "https://router.requesty.ai/v1",
+        api: "openai-completions",
+        models: [
+          { id: "nemotron-3-ultra-550b-a55b", name: "Nemotron 3 Ultra (Requesty free tier)",
+            reasoning: true, input: ["text"], contextWindow: 131072, maxTokens: 8192 },
+          { id: "gemma-4-31b-it", name: "Gemma 4 31B (Requesty free tier)",
+            reasoning: true, input: ["text"], contextWindow: 131072, maxTokens: 8192 },
+        ],
+      },
+    },
+  },
+  tools: {
+    elevated: { enabled: false },   // no "run on host" escape hatch for exec
+    sandbox: { tools: { allow: ["exec", "process", "read", "ls", "session_status"] } },
+  },
+  plugins: {
+    entries: {
+      openshell: {
+        enabled: true,
+        config: {
+          from: "sunday-club-sandbox:0.1",
+          mode: "mirror",
+          gateway: "openshell",
+          policy: "__REPO__/security/openshell-policy.yaml",
+          autoProviders: false,
+          remoteWorkspaceDir: "/sandbox/workspace",
+          remoteAgentWorkspaceDir: "/sandbox/agent",
+        },
+      },
+    },
+  },
+}

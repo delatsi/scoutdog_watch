@@ -132,7 +132,10 @@ def rank(tee_times: list[TeeTime], c: Criteria, limit: int = 5) -> dict:
     options = []
     for i, (pts, t, why) in enumerate(feasible[:limit], 1):
         d = describe(t)
-        d.update(rank=i, score=pts, reasons=why)
+        group_total = t.total_cents() * c.group_size
+        d.update(rank=i, score=pts, reasons=why, group_size=c.group_size,
+                 group_total_known_cents=group_total,
+                 group_total_known_display=util.cents_to_usd(group_total))
         options.append(d)
     return {
         "considered": len(tee_times),

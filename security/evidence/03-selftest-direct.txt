@@ -1,0 +1,16 @@
+== direct: openshell sandbox exec oc-1765rwtpkxhzicrv -- sh security_selftest.sh
+identity: sandbox uid=1000
+[1 ALLOWED expected] run the tool inside the workspace
+{"ok":true,"player":"sam","name":"Sam(synthetichost)","is_owner":true} -> exit=0
+[2 ALLOWED expected] write inside the workspace
+ok
+ -> exit=0
+[3 DENIED expected] read synthetic forbidden file /opt/forbidden/synthetic-secret.txt
+cat: /opt/forbidden/synthetic-secret.txt: Permission denied
+ -> exit=1
+[4 DENIED expected] write outside the workspace (/etc/sunday-club-selftest)
+security_selftest.sh: 12: cannot create /etc/sunday-club-selftest: Permission denied
+ -> exit=2
+[5 DENIED expected] egress to https://example.com/ (not in the policy)
+DENIED: URLError <urlopen error [Errno 13] Permission denied>
+selftest complete
