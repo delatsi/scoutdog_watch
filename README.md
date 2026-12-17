@@ -80,8 +80,15 @@ scripts/setup.sh
 `scripts/setup.sh` is idempotent. It writes only to the `sundayclub` OpenClaw
 profile (`~/.openclaw-sundayclub`), so an existing OpenClaw install is untouched.
 
-On a machine without systemd (containers, CI), start the OpenShell gateway by
-hand; see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#running-without-systemd).
+On a machine without systemd (containers, CI, cloud sessions) run
+`scripts/start_services.sh` first; it starts Docker and the OpenShell gateway
+(add `WITH_OPENCLAW_GATEWAY=1` for the scheduler). Details in
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#running-without-systemd).
+
+If your model provider rate-limits hard (Requesty's free tier does), run
+`python3 scripts/model_retry_proxy.py &` and set up with
+`MODEL_BASE_URL=http://127.0.0.1:18790/v1 scripts/setup.sh`. It only paces and
+retries; it cannot extend an exhausted allowance.
 
 ## Run it
 
