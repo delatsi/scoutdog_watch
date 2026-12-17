@@ -1,0 +1,75 @@
+{
+ "items": [
+  {
+   "name": "navy performance polo",
+   "slot": "top",
+   "tags": [
+    "mild",
+    "hot",
+    "breathable"
+   ]
+  },
+  {
+   "name": "grey long-sleeve base layer",
+   "slot": "top",
+   "tags": [
+    "cool",
+    "warm_layer"
+   ]
+  },
+  {
+   "name": "charcoal stretch trousers",
+   "slot": "bottom",
+   "tags": [
+    "cool",
+    "mild"
+   ]
+  },
+  {
+   "name": "khaki shorts",
+   "slot": "bottom",
+   "tags": [
+    "hot",
+    "breathable"
+   ]
+  },
+  {
+   "name": "white waterproof spikeless shoes",
+   "slot": "shoes",
+   "tags": [
+    "waterproof",
+    "mild",
+    "cool"
+   ]
+  },
+  {
+   "name": "navy cap",
+   "slot": "hat",
+   "tags": [
+    "mild",
+    "hot"
+   ]
+  },
+  {
+   "name": "wool beanie",
+   "slot": "hat",
+   "tags": [
+    "cool"
+   ]
+  },
+  {
+   "name": "quarter-zip pullover",
+   "slot": "layer",
+   "tags": [
+    "warm_layer"
+   ]
+  },
+  {
+   "name": "packable wind vest",
+   "slot": "layer",
+   "tags": [
+    "wind"
+   ]
+  }
+ ]
+}

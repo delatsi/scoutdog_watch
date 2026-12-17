@@ -1,0 +1,24 @@
+{
+ "name": "Sam (synthetic)",
+ "home_destination": "bay area",
+ "timezone": "America/Los_Angeles",
+ "equipment": [
+  "driver",
+  "irons",
+  "wedge",
+  "putter"
+ ],
+ "focus_areas": [
+  "putting",
+  "wedges"
+ ],
+ "measured": {
+  "_source": "example values typed into this file; replace with your own tracked stats",
+  "fairways_hit_pct": 46,
+  "putts_per_round": 34
+ },
+ "self_reported": {
+  "handicap_index": "16",
+  "miss": "push-fade with driver"
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "home_destination": "bay area",
+ "default_group_size": 4,
+ "default_budget_usd": "80",
+ "preferred_tee_window": {
+  "earliest": "07:00",
+  "latest": "10:00",
+  "desired": "08:00"
+ },
+ "max_distance_miles": 25,
+ "holes": 18,
+ "timezone": "America/Los_Angeles"
+}

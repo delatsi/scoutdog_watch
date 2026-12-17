@@ -1,0 +1,75 @@
+{
+ "players": [
+  {
+   "id": "sam",
+   "display_name": "Sam (synthetic host)",
+   "is_owner": true,
+   "approved_recipient": true,
+   "identities": [
+    [
+     "local",
+     "owner"
+    ],
+    [
+     "sim",
+     "sim-sam"
+    ]
+   ]
+  },
+  {
+   "id": "alex",
+   "display_name": "Alex (synthetic)",
+   "approved_recipient": true,
+   "identities": [
+    [
+     "sim",
+     "sim-alex"
+    ]
+   ]
+  },
+  {
+   "id": "blair",
+   "display_name": "Blair (synthetic)",
+   "approved_recipient": true,
+   "identities": [
+    [
+     "sim",
+     "sim-blair"
+    ]
+   ]
+  },
+  {
+   "id": "casey",
+   "display_name": "Casey (synthetic)",
+   "approved_recipient": true,
+   "identities": [
+    [
+     "sim",
+     "sim-casey"
+    ]
+   ]
+  },
+  {
+   "id": "devon",
+   "display_name": "Devon (synthetic)",
+   "approved_recipient": true,
+   "identities": [
+    [
+     "sim",
+     "sim-devon"
+    ]
+   ]
+  },
+  {
+   "id": "eli",
+   "display_name": "Eli (synthetic, not an approved recipient)",
+   "approved_recipient": false,
+   "identities": [
+    [
+     "sim",
+     "sim-eli"
+    ]
+   ]
+  }
+ ]
+}
