@@ -1,0 +1,13 @@
+# Sandbox image for The Sunday Club's OpenShell-backed tool execution.
+# Only what the tool and OpenClaw's filesystem bridge need: sh, coreutils,
+# findutils and python3. No compilers, no package installs at runtime.
+FROM python:3.12-slim
+RUN ln -sf /usr/local/bin/python3 /usr/bin/python3 \
+ && groupadd --gid 1000 sandbox \
+ && useradd --uid 1000 --gid 1000 --create-home --shell /bin/sh sandbox \
+ && mkdir -p /sandbox \
+ && chown -R sandbox:sandbox /sandbox \
+ && mkdir -p /opt/forbidden \
+ && echo "SYNTHETIC-FORBIDDEN-FILE: not a real secret; exists only for the denial test" > /opt/forbidden/synthetic-secret.txt
+USER sandbox
+WORKDIR /sandbox
