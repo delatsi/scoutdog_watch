@@ -94,7 +94,7 @@ scripts/reset.sh         # one command back to the seeded starting state
 openclaw --profile sundayclub agent --local --agent main \
   --message "Find golf for 4 in the bay area 2026-12-19 to 2026-12-20, max 80 dollars each, around 8am"
 
-scripts/agent_demo.sh    # the full 11-turn demo story + host-side state verification
+scripts/agent_demo.sh    # the 11-turn demo story + host-side state verification (resumable)
 security/run_evidence.sh # capture OpenShell allow/deny evidence
 ```
 
