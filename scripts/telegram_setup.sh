@@ -6,7 +6,7 @@ set -euo pipefail
 . "$(dirname "$0")/env.sh"
 cd "$REPO"
 IDS=config/channel-identities.json
-[ -n "${TELEGRAM_BOT_TOKEN:-}" ] || { echo "TELEGRAM_BOT_TOKEN is not set" >&2; exit 1; }
+[ -n "${TELEGRAM_BOT_TOKEN:-}" ] || { echo "TELEGRAM_BOT_TOKEN (or TELEGRAM_API_KEY) is not set" >&2; exit 1; }
 [ -f "$IDS" ] || { echo "missing $IDS (copy the example and fill in numeric ids)" >&2; exit 1; }
 python3 - "$IDS" <<'PY' | $OC config patch --stdin 2>&1 | clean | tail -1
 import json, sys

@@ -16,3 +16,7 @@ clean() { sed -e 's/\x1b\[[0-9;]*m//g' | grep -v -e 'agent-proxy' -e 'agent-db' 
   -e 'allowed officially serves' -e '\[trajectory\]' -e 'agents/agent-command' -e 'provider-transport-fetch' \
   -e 'provider-error' -e 'agent/embedded' -e 'model-fallback' -e 'Deprecation' -e 'trace-deprecation' \
   -e 'config/billing-route' -e 'service state and config paths' || true; }
+# The bot token may be stored under either name; OpenClaw reads TELEGRAM_BOT_TOKEN.
+if [ -z "${TELEGRAM_BOT_TOKEN:-}" ] && [ -n "${TELEGRAM_API_KEY:-}" ]; then
+  export TELEGRAM_BOT_TOKEN="$TELEGRAM_API_KEY"
+fi
