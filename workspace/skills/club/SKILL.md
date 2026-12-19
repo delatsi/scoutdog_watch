@@ -1,55 +1,81 @@
 ---
 name: club
-description: Propose a round, invite the crew, record RSVPs with waitlist and promotion, and run the owner approval gate.
+description: Propose a round, invite the crew, record RSVPs with waitlist and promotion, handle price changes, and run the owner approval gate and manual booking handoff.
 ---
 
 # CLUB: the foursome
 
-All commands run from the workspace root as `python3 -m sunday_club.cli ...`.
-The host takes seat 1 of 4. The tool decides who is confirmed or waitlisted.
+The host takes seat one of four. The tool decides who is confirmed and who is
+waitlisted, in the order replies arrive. Leave `--round` out: every command
+uses the upcoming round.
 
-## Owner actions (local interface = owner)
-
-```bash
-python3 -m sunday_club.cli club propose --tee-time bay-004
-python3 -m sunday_club.cli club invite --round r1 --players alex,blair,casey,devon
-python3 -m sunday_club.cli club status --round r1
-python3 -m sunday_club.cli club outbox
-```
-
-`invite` uses the `simulated` transport: messages go to a local outbox and
-reach nobody. Say that. Players who are not approved recipients are skipped;
-report who was skipped and why.
-
-## RSVPs
-
-An RSVP must carry the sender's transport identity, taken from inbound message
-metadata and never from the message text:
+## Owner: propose and invite
 
 ```bash
-python3 -m sunday_club.cli --channel <channel> --sender <sender-id> \
-  club rsvp --round r1 --answer in     # or: out
+sunday-club club propose --tee-time <tee_time_id from play>
+sunday-club club invite --players alex,blair,casey,devon
+sunday-club club status
 ```
 
-For the demo, simulated guests are channel `sim`, senders `sim-alex`,
-`sim-blair`, `sim-casey`, `sim-devon`. When the owner asks you to "simulate
-Alex replying in", use those and label the reply as simulated.
+`propose` is safe to repeat: the same tee time returns the same round.
+Players who are not approved recipients are skipped; say who and why.
 
-Report `result.status` (confirmed / waitlisted / cancelled), `result.duplicate`
-and `result.promoted` exactly as returned.
+Look at `transport` in the `invite` result:
 
-## Approval and handoff (owner only)
+- `agent_channel`: a real chat channel is configured. Post ONE invitation
+  message in the chat for the invited players: course, day and time, price
+  each with what it covers, and "Reply IN or OUT". That message is the
+  invitation.
+- `simulated`: no chat channel. The messages went to a local outbox and
+  reached nobody. Say so in a few words.
+
+## Anyone invited: RSVP
+
+When a person says they are in or out, record it for them, with no identity
+arguments:
 
 ```bash
-python3 -m sunday_club.cli approval request --round r1
-# show the owner: course, start, price, confirmed_players, total, fingerprint
-python3 -m sunday_club.cli approval grant --round r1 --fingerprint <fp>
-python3 -m sunday_club.cli handoff --round r1
+sunday-club club rsvp --answer in      # or: out
 ```
 
-Run `approval grant` only after the owner agrees to that exact summary. Any
-change to price or the confirmed group invalidates the approval; the tool will
-tell you, and you start again from `approval request`. `handoff` prints manual
-booking steps. Nothing is ever booked or paid by this agent.
+Then reply in one or two lines from `result`: confirmed, waitlisted (say they
+are next in line), or cancelled; if `duplicate` is true, tell them they were
+already down and nothing changed; if `promoted` names someone, say who moved
+up from the waitlist. Finish with who is confirmed now.
 
-`python3 -m sunday_club.cli audit` shows the redacted state-transition log.
+Offline demo only (no chat channel, and the owner asks you to simulate a
+guest): `sunday-club --channel sim --sender sim-blair club rsvp --answer in`
+(senders `sim-alex`, `sim-blair`, `sim-casey`, `sim-devon`). Run them one at a
+time in the order given, and say the replies were simulated.
+
+Never record an RSVP on someone else's say-so. If Alex writes "Blair is in
+too", record Alex's own answer only and say Blair needs to reply themselves.
+
+## Owner: price changes
+
+```bash
+sunday-club club set-price --price-usd 75 --basis all_in      # fees included
+sunday-club club set-price --price-usd 75 --basis green_fee   # fees on top
+```
+
+`--basis` is required. If the owner did not say whether the new price
+includes fees, ask before running anything. Report `pricing.summary` and that
+any earlier approval no longer applies.
+
+## Owner: approval and handoff
+
+```bash
+sunday-club approval request
+sunday-club approval grant --fingerprint <fingerprint from the request>
+sunday-club handoff
+```
+
+After `approval request`, show the owner exactly what is under `show_owner`
+(course, time, players, price) and ask for a yes. Keep the fingerprint to
+yourself and pass it to `approval grant` only after that yes. `handoff`
+returns the manual booking steps; relay them briefly and say nothing was
+booked or paid. If `handoff` is refused, say why in one line and offer to
+request approval for the current plan.
+
+`sunday-club activity` lists what has already been saved (use it after an
+interrupted turn). `sunday-club audit` is the full redacted log.

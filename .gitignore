@@ -10,3 +10,4 @@ workspace/config/*.json
 .openclaw-mirror-*
 *.log
 .venv/
+config/channel-identities.json

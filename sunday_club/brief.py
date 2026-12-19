@@ -12,8 +12,7 @@ def build(conn, profile: dict, wardrobe: list[dict], round_id: str | None = None
         "generated_at": util.now().isoformat(),
         "timezone": util.TZ_NAME,
         "labels": ["All tee times and weather are FIXTURE data (synthetic).",
-                   "Nothing has been booked or paid for.",
-                   "Invitations in this demo are simulated unless marked otherwise."],
+                   "Nothing has been booked or paid for."],
     }
     rid = round_id or rsvp.latest_round_id(conn)
     if not rid:
@@ -35,6 +34,7 @@ def build(conn, profile: dict, wardrobe: list[dict], round_id: str | None = None
         out["costs"] = {
             "per_player_known_display": st["round"]["per_player_known_display"],
             "group_total_known_display": st["group_total_known_display"],
+            "summary": st["pricing"]["summary"],
             "fees": "included" if st["round"]["fees_cents"] is not None else "UNKNOWN, not included",
         }
         out["weather"] = weather

@@ -11,10 +11,17 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "workspace"))
+sys.path.insert(0, str(ROOT))
 tmp = tempfile.TemporaryDirectory()
 os.environ["SUNDAY_CLUB_DB"] = str(Path(tmp.name) / "smoke.db")
 os.environ["SUNDAY_CLUB_NOW"] = "2026-12-17T10:00:00"
+import shutil  # noqa: E402
+home = Path(tmp.name) / "workspace"
+(home / "config").mkdir(parents=True)
+for f in (ROOT / "workspace" / "config").glob("*.example.json"):
+    shutil.copy(f, home / "config" / f.name)
+os.environ["SUNDAY_CLUB_HOME"] = str(home)
+os.environ.pop("OPENCLAW_CHANNEL_CONTEXT", None)
 
 from sunday_club import cli  # noqa: E402
 
@@ -69,7 +76,7 @@ run("approval", "grant", "--round", rid, "--fingerprint", fp)
 h = run("handoff", "--round", rid)
 check("HANDOFF is manual only: nothing booked or paid",
       h["ok"] and not h["booking_executed"] and not h["payment_executed"])
-run("club", "set-price", "--round", rid, "--price-usd", "75")
+run("club", "set-price", "--round", rid, "--price-usd", "75", "--basis", "green_fee")
 check("APPROVAL invalidated by a price change",
       run("handoff", "--round", rid)["error"]["code"] == "approval_required")
 

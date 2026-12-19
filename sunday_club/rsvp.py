@@ -53,6 +53,15 @@ def propose(conn, actor: dict, t: TeeTime, trip_id: str | None = None) -> dict:
         raise AppError("missing_price", "cannot propose a round without a listed price")
     now = util.now().isoformat()
     with db.tx(conn):
+        # Idempotent: proposing the same tee time again returns the open round
+        # instead of creating a second one (a retried turn must not duplicate).
+        dup = conn.execute(
+            "SELECT id FROM rounds WHERE tee_time_id = ? AND host_id = ? AND status = 'proposed'"
+            " ORDER BY rowid LIMIT 1", (t.id, actor["id"])).fetchone()
+        if dup:
+            out = status(conn, dup["id"])
+            out["already_proposed"] = True
+            return out
         n = conn.execute("SELECT COUNT(*) FROM rounds").fetchone()[0] + 1
         round_id = f"r{n}"
         conn.execute(
@@ -70,7 +79,9 @@ def propose(conn, actor: dict, t: TeeTime, trip_id: str | None = None) -> dict:
                  tee_time_id=t.id, price_cents=t.price_cents)
         db.audit(conn, actor["id"], "rsvp.host_seated", f"round:{round_id}", None, "confirmed",
                  player=actor["id"])
-    return status(conn, round_id)
+    out = status(conn, round_id)
+    out["already_proposed"] = False
+    return out
 
 
 def invite(conn, actor: dict, round_id: str, player_ids: list[str],
@@ -79,6 +90,9 @@ def invite(conn, actor: dict, round_id: str, player_ids: list[str],
         raise AppError("not_owner", "only the owner can send invitations")
     if transport not in ("simulated", "agent_channel"):
         raise AppError("invalid_transport", "transport must be 'simulated' or 'agent_channel'")
+    if transport == "simulated" and db.setting(conn, "require_channel_context") == "1":
+        raise AppError("simulated_transport_disabled",
+                       "a real channel is configured; use --transport agent_channel")
     r = _round(conn, round_id)
     sent, skipped = [], []
     with db.tx(conn):
@@ -97,8 +111,9 @@ def invite(conn, actor: dict, round_id: str, player_ids: list[str],
                 continue
             body = (f"{p['display_name']}, you're invited: {r['course_name']} on "
                     f"{r['start_at']} ({util.TZ_NAME}), "
-                    f"{util.cents_to_usd(r['price_cents'])} per player. "
-                    f"Reply IN or OUT for round {round_id}.")
+                    f"{util.cents_to_usd(r['price_cents'] + (r['fees_cents'] or 0))} per player"
+                    f"{'' if r['fees_cents'] is not None else ' (fees unknown)'}. "
+                    f"Reply IN or OUT.")
             if transport == "simulated":
                 body = "[SIMULATED MESSAGE: not delivered to anyone] " + body
                 conn.execute(
@@ -213,16 +228,33 @@ def _rsvp_out(conn, player: dict, round_id: str) -> dict:
     return out
 
 
-def update_price(conn, actor: dict, round_id: str, price_cents: int) -> dict:
-    """Record a changed price. Any existing approval stops being valid."""
+def update_price(conn, actor: dict, round_id: str, price_cents: int, basis: str) -> dict:
+    """Record a changed price. Any existing approval stops being valid.
+
+    ``basis`` is mandatory so fees are never added silently:
+    'all_in' means the quote already includes fees; 'green_fee' means the
+    listed fees (if any) are charged on top.
+    """
     if not actor["is_owner"]:
         raise AppError("not_owner", "only the owner can change a round")
+    if basis not in ("all_in", "green_fee"):
+        raise AppError("price_basis_required",
+                       "say whether the quoted price is all-in (fees included) or the green "
+                       "fee before fees: --basis all_in | green_fee")
     util.check_int(price_cents, "price_cents", 0, 10_000_000)
     with db.tx(conn):
         r = _round(conn, round_id)
-        conn.execute("UPDATE rounds SET price_cents=? WHERE id=?", (price_cents, round_id))
+        before = r["price_cents"] + (r["fees_cents"] or 0)
+        if basis == "all_in":
+            conn.execute("UPDATE rounds SET price_cents=?, fees_cents=0, price_basis='all_in'"
+                         " WHERE id=?", (price_cents, round_id))
+            after = price_cents
+        else:
+            conn.execute("UPDATE rounds SET price_cents=?, price_basis='green_fee_plus_fees'"
+                         " WHERE id=?", (price_cents, round_id))
+            after = price_cents + (r["fees_cents"] or 0)
         db.audit(conn, actor["id"], "round.price_changed", f"round:{round_id}",
-                 str(r["price_cents"]), str(price_cents))
+                 str(before), str(after), basis=basis)
         n = approvals.invalidate_if_changed(conn, round_id, "price changed", actor["id"])
     out = status(conn, round_id)
     out["approvals_invalidated"] = n
@@ -242,6 +274,26 @@ def status(conn, round_id: str) -> dict:
         "SELECT player_id FROM invitations WHERE round_id=? ORDER BY sent_at, player_id",
         (round_id,)) if i["player_id"] not in answered]
     per_player = r["price_cents"] + (r["fees_cents"] or 0)
+    usd = util.cents_to_usd
+    if r["price_basis"] == "all_in":
+        breakdown = "all-in quote, fees included"
+    elif r["fees_cents"] is None:
+        breakdown = f"{usd(r['price_cents'])} green fee; fees UNKNOWN and not included"
+    else:
+        breakdown = f"{usd(r['price_cents'])} green fee + {usd(r['fees_cents'])} fees"
+    n = len(confirmed)
+    pricing = {
+        "basis": r["price_basis"],
+        "per_player_display": usd(per_player),
+        "breakdown": breakdown,
+        "fees_included": r["price_basis"] == "all_in" or r["fees_cents"] is not None,
+        "confirmed_players": n,
+        "total_for_confirmed_display": usd(per_player * n),
+        "total_if_all_four_play_display": usd(per_player * r["capacity"]),
+        "summary": (f"{usd(per_player)} per player ({breakdown}). {n} confirmed so far: "
+                    f"{usd(per_player * n)}. A full foursome would be "
+                    f"{usd(per_player * r['capacity'])}."),
+    }
     return {
         "round": {
             "round_id": r["id"], "course_name": r["course_name"],
@@ -259,12 +311,25 @@ def status(conn, round_id: str) -> dict:
         "cancelled": pick("cancelled"),
         "no_reply": pending,
         "seats_open": r["capacity"] - len(confirmed),
+        "invitation_transports": sorted({i["transport"] for i in conn.execute(
+            "SELECT DISTINCT transport FROM invitations WHERE round_id=?", (round_id,))}),
+        "pricing": pricing,
         "group_total_known_cents": per_player * len(confirmed),
         "group_total_known_display": util.cents_to_usd(per_player * len(confirmed)),
         "approval": approvals.status(conn, round_id)["status"],
     }
 
 
-def latest_round_id(conn) -> str | None:
-    row = conn.execute("SELECT id FROM rounds ORDER BY created_at DESC, rowid DESC LIMIT 1").fetchone()
+def current_round_id(conn) -> str | None:
+    """The round every skill talks about by default: the next one still to be
+    played, or failing that the most recently proposed."""
+    row = conn.execute(
+        "SELECT id FROM rounds WHERE status = 'proposed' AND start_at >= ?"
+        " ORDER BY start_at, rowid LIMIT 1", (util.now().isoformat(),)).fetchone()
+    if not row:
+        row = conn.execute(
+            "SELECT id FROM rounds ORDER BY created_at DESC, rowid DESC LIMIT 1").fetchone()
     return row["id"] if row else None
+
+
+latest_round_id = current_round_id

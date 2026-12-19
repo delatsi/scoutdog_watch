@@ -1,19 +1,18 @@
 ---
 name: brief
-description: Produce the consolidated Sunday Club digest covering round, RSVPs, approval, weather, practice, outfit, packing and costs.
+description: Produce the consolidated Sunday Club game-day briefing covering round, RSVPs, approval, costs, weather, practice, outfit and packing.
 ---
 
-# BRIEF: the digest
+# BRIEF: the game-day briefing
 
 ```bash
-python3 -m sunday_club.cli brief
+sunday-club brief
 ```
 
-Write a short briefing in this order: `summary`; who is confirmed, waitlisted
-and yet to reply; approval status; costs (use the `*_display` fields); weather;
-practice plan in one or two lines; outfit and packing; the trip section if
-present. Repeat every entry in `labels`: fixture data, nothing booked,
-simulated invitations. If `round` is null, say no round is planned and stop.
+One message, in this order, each a line or two: the round (course, day,
+time); who is in, who is waiting, who has not replied; approval status and
+what is needed next; cost (`costs.summary`); weather; practice in one line;
+outfit and what to pack, with any gap; the trip, if one is saved. If `round`
+is null, say no round is planned and offer to look for one.
 
-When this runs from the scheduler, produce the same briefing with no questions
-back to the owner.
+From the scheduler: same briefing, no questions back.

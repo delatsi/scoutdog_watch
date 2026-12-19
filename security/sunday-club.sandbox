@@ -1,0 +1,10 @@
+#!/bin/sh
+# Sandbox entry point for the Sunday Club tool. Code and fixtures live in
+# /opt/sunday-club, which the OpenShell policy mounts read-only. Operator-only
+# and test-only switches are cleared so chat turns cannot use them through
+# this entry point.
+unset SUNDAY_CLUB_OPERATOR SUNDAY_CLUB_NOW SUNDAY_CLUB_DB SUNDAY_CLUB_CHANNEL SUNDAY_CLUB_SENDER
+export PYTHONPATH=/opt/sunday-club PYTHONDONTWRITEBYTECODE=1
+export SUNDAY_CLUB_FIXTURES=/opt/sunday-club/fixtures
+export SUNDAY_CLUB_HOME=/sandbox/workspace
+exec python3 -m sunday_club.cli "$@"

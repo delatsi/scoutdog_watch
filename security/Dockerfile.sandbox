@@ -1,6 +1,10 @@
 # Sandbox image for The Sunday Club's OpenShell-backed tool execution.
+# Build from the repository root:
+#   docker build -t sunday-club-sandbox:0.2 -f security/Dockerfile.sandbox .
 # Only what the tool and OpenClaw's filesystem bridge need: sh, coreutils,
-# findutils and python3. No compilers, no package installs at runtime.
+# findutils and python3. The tool's code and fixtures are baked in under
+# /opt/sunday-club, owned by root; the OpenShell policy exposes that path
+# read-only, so the agent can run the tool but cannot change it.
 FROM python:3.12-slim
 RUN ln -sf /usr/local/bin/python3 /usr/bin/python3 \
  && groupadd --gid 1000 sandbox \
@@ -9,5 +13,12 @@ RUN ln -sf /usr/local/bin/python3 /usr/bin/python3 \
  && chown -R sandbox:sandbox /sandbox \
  && mkdir -p /opt/forbidden \
  && echo "SYNTHETIC-FORBIDDEN-FILE: not a real secret; exists only for the denial test" > /opt/forbidden/synthetic-secret.txt
+COPY sunday_club /opt/sunday-club/sunday_club
+COPY fixtures /opt/sunday-club/fixtures
+COPY security/sunday-club.sandbox /usr/local/bin/sunday-club
+COPY security/selftest.sh /usr/local/bin/sunday-club-selftest
+RUN chmod 755 /usr/local/bin/sunday-club /usr/local/bin/sunday-club-selftest \
+ && chown -R root:root /opt/sunday-club && chmod -R a+rX,go-w /opt/sunday-club \
+ && python3 -m compileall -q /opt/sunday-club/sunday_club
 USER sandbox
 WORKDIR /sandbox

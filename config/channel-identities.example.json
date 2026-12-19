@@ -1,0 +1,12 @@
+{
+  "_comment": "Copy to config/channel-identities.json (git-ignored: it holds real account ids). Maps each approved Telegram account's numeric user id to one synthetic player. Lives outside the agent workspace on purpose.",
+  "channel": "telegram",
+  "group_chat_id": "-1001234567890",
+  "identities": {
+    "111111111": "sam",
+    "222222222": "alex",
+    "333333333": "blair",
+    "444444444": "casey",
+    "555555555": "devon"
+  }
+}

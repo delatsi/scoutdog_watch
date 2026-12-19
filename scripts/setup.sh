@@ -14,8 +14,8 @@ need docker "Docker Engine 28+"
 need ssh "openssh-client"
 openshell status >/dev/null 2>&1 || { echo "OpenShell gateway is not reachable; start it and run: openshell gateway add https://127.0.0.1:17670 --local --name openshell" >&2; exit 1; }
 
-echo "== building sandbox image sunday-club-sandbox:0.1"
-docker build -q -t sunday-club-sandbox:0.1 -f security/Dockerfile.sandbox security
+echo "== building sandbox image $SANDBOX_IMAGE (tool code baked in read-only)"
+docker build -q -t "$SANDBOX_IMAGE" -f security/Dockerfile.sandbox .
 
 echo "== installing the OpenShell sandbox plugin"
 $OC plugins inspect openshell --json >/dev/null 2>&1 \
@@ -29,6 +29,6 @@ fi
 $OC config validate | clean | tail -1
 
 echo "== seeding synthetic state"
-sc reset --seed >/dev/null
+scripts/reset.sh >/dev/null
 $OC skills list 2>/dev/null | clean | grep -E 'openclaw-workspace' | awk -F'│' '{print "   skill:" $3 $2}'
 echo "setup complete. Next: scripts/smoke.sh, then scripts/agent_demo.sh"

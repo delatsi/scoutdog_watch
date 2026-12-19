@@ -1,0 +1,6 @@
+*
+!sunday_club
+!fixtures
+!security/sunday-club.sandbox
+!security/selftest.sh
+**/__pycache__

@@ -1,0 +1,8 @@
+#!/bin/sh
+# Host-side entry point (operator, tests, scripts). Inside the sandbox the
+# image ships its own read-only copy at /usr/local/bin/sunday-club.
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+export PYTHONPATH="$ROOT" PYTHONDONTWRITEBYTECODE=1
+export SUNDAY_CLUB_HOME="${SUNDAY_CLUB_HOME:-$ROOT/workspace}"
+export SUNDAY_CLUB_OPERATOR="${SUNDAY_CLUB_OPERATOR:-1}"
+exec python3 -m sunday_club.cli "$@"

@@ -8,7 +8,7 @@ from tests.base import SIM, ClubCase, WORKSPACE
 
 def _rsvp_worker(db_path, player, barrier, out):
     import sys
-    sys.path.insert(0, str(WORKSPACE))
+    sys.path.insert(0, str(WORKSPACE.parent))
     os.environ["SUNDAY_CLUB_DB"] = db_path
     os.environ["SUNDAY_CLUB_NOW"] = "2026-12-17T10:00:00"
     from sunday_club import cli

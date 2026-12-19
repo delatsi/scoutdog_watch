@@ -8,7 +8,7 @@ from . import util
 
 def weather_for(destination: str, day) -> dict:
     """Fixture weather for a destination and date, or an explicit 'unavailable'."""
-    raw = json.loads((util.home() / "fixtures" / "weather.json").read_text())
+    raw = json.loads((util.fixtures_dir() / "weather.json").read_text())
     key = f"{destination.lower()}|{day.isoformat()}"
     row = raw["days"].get(key)
     if not row:

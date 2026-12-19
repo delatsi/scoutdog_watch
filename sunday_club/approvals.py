@@ -28,6 +28,8 @@ def snapshot(conn, round_id: str) -> dict:
         "start_at": r["start_at"],
         "price_cents": r["price_cents"],
         "fees_cents": r["fees_cents"],
+        "price_basis": r["price_basis"],
+        "per_player_cents": per_player,
         "confirmed_players": group,
         "group_total_known_cents": per_player * len(group),
     }
@@ -49,8 +51,16 @@ def request(conn, actor: dict, round_id: str) -> dict:
             (round_id, fp, json.dumps(snap, sort_keys=True), util.now().isoformat()))
         db.audit(conn, actor["id"], "approval.request", f"round:{round_id}",
                  None, "pending", fingerprint=fp)
+    from . import rsvp
+    st = rsvp.status(conn, round_id)
     return {"round_id": round_id, "status": "pending", "fingerprint": fp, "approving": snap,
-            "note": "Only the owner can approve, and only this exact fingerprint."}
+            "show_owner": {
+                "course": snap["course_name"], "start_at": snap["start_at"],
+                "players": [p["name"] for p in st["confirmed"]],
+                "price": st["pricing"]["summary"],
+            },
+            "note": "Only the owner can approve, and only this exact plan. Pass the "
+                    "fingerprint to `approval grant`; there is no need to show it."}
 
 
 def decide(conn, actor: dict, round_id: str, fp: str, approve: bool = True) -> dict:
@@ -160,9 +170,13 @@ def handoff(conn, actor: dict, round_id: str) -> dict:
         "manual_steps": [
             f"Contact {snap['course_name']} and ask for {snap['start_at']} "
             f"for {len(snap['confirmed_players'])} players.",
-            f"Expect {util.cents_to_usd(snap['price_cents'])} per player"
-            + (f" plus {util.cents_to_usd(snap['fees_cents'])} fees"
-               if snap["fees_cents"] is not None else " (fees unknown)") + ".",
+            f"Expect {util.cents_to_usd(snap['per_player_cents'])} per player, "
+            + ("all-in." if snap["price_basis"] == "all_in" else
+               f"which is {util.cents_to_usd(snap['price_cents'])} green fee plus "
+               f"{util.cents_to_usd(snap['fees_cents'])} fees." if snap["fees_cents"] is not None
+               else "green fee only; fees are unknown, ask the course."),
+            f"Group total for {len(snap['confirmed_players'])} players: "
+            f"{util.cents_to_usd(snap['group_total_known_cents'])}.",
             "If the time or price differs, come back: the approval will not cover it.",
         ],
         "approved": snap,

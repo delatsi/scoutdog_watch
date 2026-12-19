@@ -1,6 +1,7 @@
 """Shared test harness: each test gets its own database and a pinned clock."""
 import json
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -8,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WORKSPACE = ROOT / "workspace"
-sys.path.insert(0, str(WORKSPACE))
+sys.path.insert(0, str(ROOT))
 
 from sunday_club import cli  # noqa: E402
 
@@ -21,10 +22,21 @@ class ClubCase(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         os.environ["SUNDAY_CLUB_DB"] = str(Path(self._tmp.name) / "test.db")
         os.environ["SUNDAY_CLUB_NOW"] = "2026-12-17T10:00:00"
-        os.environ.pop("SUNDAY_CLUB_HOME", None)
+        # A private workspace per test: example config only, so a developer's
+        # real channel-identities.json can never leak into the tests.
+        home = Path(self._tmp.name) / "workspace"
+        (home / "config").mkdir(parents=True)
+        for f in (WORKSPACE / "config").glob("*.example.json"):
+            shutil.copy(f, home / "config" / f.name)
+        self.home = home
+        os.environ["SUNDAY_CLUB_HOME"] = str(home)
+        for k in ("OPENCLAW_CHANNEL_CONTEXT", "SUNDAY_CLUB_OPERATOR"):
+            os.environ.pop(k, None)
         self.ok("reset", "--seed")
 
     def tearDown(self):
+        for k in ("OPENCLAW_CHANNEL_CONTEXT", "SUNDAY_CLUB_OPERATOR"):
+            os.environ.pop(k, None)
         self._tmp.cleanup()
 
     def call(self, *argv):

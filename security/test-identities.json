@@ -1,0 +1,6 @@
+{
+  "_comment": "Synthetic account ids used only by security/attack_tests.sh. Not real Telegram accounts.",
+  "channel": "telegram",
+  "group_chat_id": "-100777",
+  "identities": {"9001": "sam", "9002": "alex", "9003": "blair", "9004": "casey", "9005": "devon"}
+}

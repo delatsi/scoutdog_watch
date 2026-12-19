@@ -1,16 +1,17 @@
 ---
 name: style
-description: Pick an outfit and packing list from the owner's wardrobe inventory for the round's weather. No purchases.
+description: Pick an outfit and packing list from the owner's wardrobe inventory for the upcoming round's weather. No purchases.
 ---
 
 # STYLE: what to wear
 
 ```bash
-python3 -m sunday_club.cli style outfit --round r1
-python3 -m sunday_club.cli style outfit --destination "san diego" --date 2026-12-26
+sunday-club style outfit                                   # the upcoming round
+sunday-club style outfit --course "coastal mesa" --date 2026-12-26
+sunday-club style outfit --destination "san diego" --date 2026-12-26
 ```
 
-Present `outfit`, then `packing_list`. Quote the weather line from `notes` and
-keep its FIXTURE WEATHER label; if `weather.available` is false, say there is
-no weather data. Report `inventory_gaps` as gaps only: do not recommend
-products, shops or purchases.
+With no arguments it uses the upcoming round's place and date. Give the
+weather in one line, the outfit, then what to pack. If `weather.available` is
+false, say there is no weather on file and that this is a mild-day default.
+Report `inventory_gaps` as gaps only: never recommend products or shops.

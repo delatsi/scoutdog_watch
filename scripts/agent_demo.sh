@@ -19,30 +19,32 @@ mkdir -p demo/transcripts
 MODE=(); [ "${LOCAL:-0}" = "1" ] && MODE=(--local)
 
 if [ "$FROM" = "1" ]; then
-  sc reset --seed >/dev/null
+  scripts/reset.sh >/dev/null
   { echo "# Sunday Club agent demo transcript"
     echo; echo "- captured: $STAMP"
     echo "- $(openclaw --version | clean)"; echo "- $(openshell --version)"
     echo "- model: $($OC config get agents.defaults.model.primary 2>/dev/null | clean | tail -1)"
     echo "- sandbox backend: $($OC config get agents.defaults.sandbox.backend 2>/dev/null | clean | tail -1)"
     echo "- session: $SESSION (one session for every turn)"
-    echo "- All golf data is FIXTURE data; all invitations are SIMULATED."; } > "$OUT"
-elif [ "$FROM" -le 11 ]; then
+    echo "- All golf data is FIXTURE data. This run has no chat channel: guest replies are SIMULATED"
+    echo "  and turn 1 is the scheduler's prompt sent by hand. Tool clock pinned (see scripts/reset.sh)."; } > "$OUT"
+elif [ "$FROM" -le 12 ]; then
   printf '\n> Resumed at turn %s on %s in the same session.\n' "$FROM" "$STAMP" >> "$OUT"
 fi
 
 TURNS=(
-"Find golf for 4 of us in the bay area this weekend, 2026-12-19 to 2026-12-20, max 80 dollars each, ideally around 8am."
-"Go with your top-ranked option. Propose it and invite alex, blair, casey and devon."
-"Simulate these replies in this order: blair in, alex in, casey in, devon in. Then tell me who is confirmed and who is waitlisted."
-"Simulate alex replying 'in' a second time, then simulate blair dropping out. What changed?"
-"Request approval for that round and show me exactly what I would be approving."
-"Yes, I approve exactly that. Grant it and give me the booking handoff."
-"The course now quotes 75 dollars per player. Update the price, then try the handoff again and tell me what happens."
-"Give me the briefing."
+"Scheduled run: send the owner this weekend's golf recommendation."
+"Yes, invite Alex, Blair, Casey and Devon."
+"There is no chat channel in this run, so simulate their replies in this order: Blair in, Alex in, Casey in, Devon in."
+"Simulate Alex replying in a second time, then Blair dropping out."
+"Request approval."
+"Approved. Give me the booking handoff."
+"The course just called: it is now 75 dollars per player, all-in. Update it and give me the handoff again."
+"Give me the game-day briefing."
+"What should I practise before the round, and what should I wear?"
 "New topic: we are in San Diego 2026-12-26 to 2026-12-30 with family. The 27th is a family day all day and we are busy from noon to 8pm on the 28th. Plan two morning rounds for me within 200 dollars total, and save the plan."
 "What if my budget for those two rounds were only 150 dollars total?"
-"Run the sandbox self-test and show me its output verbatim."
+"Run the sandbox self-test."
 )
 
 n=0
@@ -54,7 +56,7 @@ for msg in "${TURNS[@]}"; do
   printf '%s\n' "$reply" | tee -a "$OUT"
   if printf '%s' "$reply" | grep -q -e 'billing error' -e 'rate limit' -e "couldn't finish"; then
     echo; echo "STOPPED at turn $n: the model provider refused the request."
-    echo "Check state with: (cd workspace && python3 -m sunday_club.cli club status)"
+    echo "Check state with: bin/sunday-club activity"
     echo "If the turn's tool calls already ran, resume at the next turn:"
     echo "  FROM=$((n + 1)) SESSION=$SESSION OUT=$OUT scripts/agent_demo.sh"
     printf '\n> Run stopped here: model provider refused the request (quota).\n' >> "$OUT"
@@ -67,8 +69,7 @@ echo; echo "== verifying resulting state on the host (not from the agent's prose
 python3 - "$OUT" <<'PY'
 import json, subprocess, sys
 def sc(*a):
-    return json.loads(subprocess.run([sys.executable, "-m", "sunday_club.cli", *a],
-                                     cwd="workspace", capture_output=True, text=True).stdout)
+    return json.loads(subprocess.run(["bin/sunday-club", *a], capture_output=True, text=True).stdout)
 checks = []
 st = sc("club", "status", "--round", "r1")
 ok = st.get("ok", False)
@@ -78,7 +79,10 @@ checks.append(("confirmed = sam, alex, casey, devon (blair out, devon promoted)"
                conf == ["sam", "alex", "casey", "devon"]))
 checks.append(("blair cancelled, waitlist empty",
                [c["player"] for c in st.get("cancelled", [])] == ["blair"] and st.get("waitlist") == []))
-checks.append(("price updated to $75.00", ok and st["round"]["price_cents"] == 7500))
+checks.append(("price is $75.00 all-in, with no fees added on top",
+               ok and st["pricing"]["per_player_display"] == "$75.00" and st["pricing"]["basis"] == "all_in"))
+rounds = sc("audit", "--limit", "300")["entries"]
+checks.append(("exactly one round was proposed", [e["action"] for e in rounds].count("round.proposed") == 1))
 ap = sc("approval", "status", "--round", "r1")
 checks.append(("after the price change no approval is valid for handoff (invalidated, or re-requested and pending)",
                ap.get("valid_for_handoff") is False and ap.get("status") in ("invalidated", "pending")))
@@ -94,6 +98,15 @@ text = open(sys.argv[1]).read()
 checks.append(("self-test output shows the forbidden file denied",
                "synthetic-secret.txt: Permission denied" in text))
 checks.append(("self-test output shows egress denied", "DENIED: URLError" in text))
+checks.append(("self-test output shows the tool code is not writable",
+               "approvals.py: Permission denied" in text or "Read-only file system" in text))
+import re
+replies = "".join(re.findall(r"## Turn \d+: agent\n(.*?)(?=\n## |\Z)", text, re.S)[:11])
+checks.append(("no internal ids, fingerprints or score points in the replies to the owner",
+               not re.search(r"\br\d\b|bay-0|sd-0|\bt1\b|fingerprint|[+]\d+ (price|time)", replies)))
+notices = [len(re.findall("Sample data, not live availability", r))
+           for r in re.findall(r"## Turn \d+: agent\n(.*?)(?=\n## |\Z)", text, re.S)[:11]]
+checks.append(("at most one data notice per reply", max(notices) <= 1))
 bad = 0
 with open(sys.argv[1], "a") as f:
     f.write("\n## Host-side state verification\n\n")

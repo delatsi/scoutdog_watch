@@ -34,6 +34,8 @@ CREATE TABLE IF NOT EXISTS rounds (
     source TEXT NOT NULL,
     observed_at TEXT NOT NULL,
     status TEXT NOT NULL DEFAULT 'proposed',
+    price_basis TEXT NOT NULL DEFAULT 'green_fee_plus_fees'
+        CHECK (price_basis IN ('green_fee_plus_fees','all_in')),
     trip_id TEXT,
     created_at TEXT NOT NULL
 );
@@ -76,6 +78,10 @@ CREATE TABLE IF NOT EXISTS trips (
     created_at TEXT NOT NULL,
     request TEXT NOT NULL,
     plan TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS audit_log (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -139,6 +145,24 @@ def audit(conn, actor: str, action: str, entity: str, from_state=None, to_state=
         (util.now().isoformat(), actor, action, entity, from_state, to_state,
          json.dumps(redact(detail), sort_keys=True)),
     )
+
+
+def setting(conn, key: str, default: str | None = None) -> str | None:
+    row = conn.execute("SELECT value FROM settings WHERE key = ?", (key,)).fetchone()
+    return row["value"] if row else default
+
+
+TABLES = ("audit_log", "approvals", "outbox", "invitations", "rsvps", "rounds", "trips",
+          "identities", "players", "settings")
+
+
+def recreate(conn):
+    """Drop and rebuild every table (used by reset, so schema changes apply)."""
+    conn.execute("PRAGMA foreign_keys = OFF")
+    for table in TABLES:
+        conn.execute(f"DROP TABLE IF EXISTS {table}")
+    conn.execute("PRAGMA foreign_keys = ON")
+    conn.executescript(SCHEMA)
 
 
 def audit_rows(conn, limit: int = 50, entity: str | None = None) -> list[dict]:

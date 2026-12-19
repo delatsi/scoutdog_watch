@@ -8,7 +8,9 @@ export OC
 # the environment; OpenClaw still needs the variable to be non-empty.
 export REQUESTY_API_KEY="${REQUESTY_API_KEY:-proxy-injected}"
 export OPENSHELL_TELEMETRY_ENABLED="${OPENSHELL_TELEMETRY_ENABLED:-false}"
-sc() { (cd "$REPO/workspace" && python3 -m sunday_club.cli "$@"); }
+SANDBOX_IMAGE="sunday-club-sandbox:0.2"
+export PATH="$REPO/bin:$PATH"
+sc() { "$REPO/bin/sunday-club" "$@"; }
 clean() { sed -e 's/\x1b\[[0-9;]*m//g' | grep -v -e 'agent-proxy' -e 'agent-db' -e '\[memory\]' \
   -e 'project-memory' -e 'no token usage' -e 'telemetry' -e 'README.md for per-tool' \
   -e 'allowed officially serves' -e '\[trajectory\]' -e 'agents/agent-command' -e 'provider-transport-fetch' \

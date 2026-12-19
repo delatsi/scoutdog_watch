@@ -1,6 +1,8 @@
 """Feasibility filtering and transparent, integer-only ranking for PLAY/AWAY."""
 from __future__ import annotations
 
+import re
+
 from dataclasses import dataclass
 from datetime import time
 
@@ -118,6 +120,12 @@ def describe(t: TeeTime) -> dict:
     }
 
 
+def plain(reason: str) -> str:
+    """'+30 time: starts 0 min from the desired 08:00' -> the text after the colon for user-facing text."""
+    m = re.match(r"^[+-]?\d+\s+\w+:\s+(.*)$", reason)
+    return m.group(1) if m else reason
+
+
 def rank(tee_times: list[TeeTime], c: Criteria, limit: int = 5) -> dict:
     feasible, excluded = [], {}
     for t in tee_times:
@@ -133,7 +141,8 @@ def rank(tee_times: list[TeeTime], c: Criteria, limit: int = 5) -> dict:
     for i, (pts, t, why) in enumerate(feasible[:limit], 1):
         d = describe(t)
         group_total = t.total_cents() * c.group_size
-        d.update(rank=i, score=pts, reasons=why, group_size=c.group_size,
+        d.update(rank=i, score=pts, reasons=why, why=[plain(r) for r in why],
+                 group_size=c.group_size,
                  group_total_known_cents=group_total,
                  group_total_known_display=util.cents_to_usd(group_total))
         options.append(d)

@@ -22,10 +22,19 @@ class AppError(Exception):
         self.details = details
 
 
+_CODE_ROOT = Path(__file__).resolve().parent.parent
+
+
 def home() -> Path:
-    """Root holding fixtures/, config/ and data/ (the OpenClaw workspace)."""
+    """The agent workspace: holds config/ and data/ (writable state)."""
     env = os.environ.get("SUNDAY_CLUB_HOME")
-    return Path(env) if env else Path(__file__).resolve().parent.parent
+    return Path(env) if env else _CODE_ROOT / "workspace"
+
+
+def fixtures_dir() -> Path:
+    """Fixtures ship next to the code, outside the agent's writable workspace."""
+    env = os.environ.get("SUNDAY_CLUB_FIXTURES")
+    return Path(env) if env else _CODE_ROOT / "fixtures"
 
 
 def db_path() -> Path:

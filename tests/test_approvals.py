@@ -44,7 +44,7 @@ class ApprovalTests(ClubCase):
 
     def test_price_change_invalidates_approval(self):
         self.approve()
-        out = self.ok("club", "set-price", "--round", self.rid, "--price-usd", "75")
+        out = self.ok("club", "set-price", "--round", self.rid, "--price-usd", "75", "--basis", "green_fee")
         self.assertEqual(out["approvals_invalidated"], 1)
         st = self.ok("approval", "status", "--round", self.rid)
         self.assertEqual(st["status"], "invalidated")
@@ -61,13 +61,13 @@ class ApprovalTests(ClubCase):
 
     def test_change_between_request_and_grant_is_caught(self):
         fp = self.ok("approval", "request", "--round", self.rid)["fingerprint"]
-        self.ok("club", "set-price", "--round", self.rid, "--price-usd", "99")
+        self.ok("club", "set-price", "--round", self.rid, "--price-usd", "99", "--basis", "green_fee")
         self.err("no_pending_approval", "approval", "grant", "--round", self.rid,
                  "--fingerprint", fp)
 
     def test_reapproval_after_change_works(self):
         old, _ = self.approve()
-        self.ok("club", "set-price", "--round", self.rid, "--price-usd", "75")
+        self.ok("club", "set-price", "--round", self.rid, "--price-usd", "75", "--basis", "green_fee")
         new, st = self.approve()
         self.assertNotEqual(old, new)
         self.assertTrue(st["valid_for_handoff"])

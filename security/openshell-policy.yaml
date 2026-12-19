@@ -1,5 +1,6 @@
 # OpenShell sandbox policy for The Sunday Club tool execution.
-# Filesystem: system paths read-only, the workspace and /tmp read-write.
+# Filesystem: system paths and the tool's code (/opt/sunday-club) read-only,
+# the workspace and /tmp read-write. /opt/forbidden is not listed at all.
 # Network: no rules, so every outbound connection is denied. The tool is
 # fixture-only and needs no egress.
 version: 1
@@ -11,6 +12,7 @@ filesystem_policy:
     - /lib
     - /lib64
     - /etc
+    - /opt/sunday-club
     - /proc
     - /dev/urandom
   read_write:

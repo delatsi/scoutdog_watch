@@ -18,7 +18,7 @@ class FixtureProvider:
     name = "fixture"
 
     def __init__(self, path=None):
-        self.path = path or util.home() / "fixtures" / "tee_times.json"
+        self.path = path or util.fixtures_dir() / "tee_times.json"
         raw = json.loads(self.path.read_text())
         self.source = raw["source"]
         self.observed_at = raw["observed_at"]
@@ -70,6 +70,13 @@ class FixtureProvider:
 
     def get(self, tee_time_id: str) -> TeeTime | None:
         return next((t for t in self._rows if t.id == tee_time_id), None)
+
+    def find_course(self, name: str, day: date | None = None) -> TeeTime | None:
+        """First fixture row whose course name contains ``name`` (optionally on a date)."""
+        want = " ".join(name.lower().split())
+        rows = [t for t in self._rows if want and want in t.course_name.lower()]
+        on_day = [t for t in rows if day and t.start_at.date() == day]
+        return (on_day or rows or [None])[0]
 
     def destinations(self) -> list[str]:
         return sorted({t.destination for t in self._rows})
