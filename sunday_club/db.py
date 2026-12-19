@@ -79,6 +79,12 @@ CREATE TABLE IF NOT EXISTS trips (
     request TEXT NOT NULL,
     plan TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS supplied_offers (
+    id TEXT PRIMARY KEY,
+    created_at TEXT NOT NULL,
+    supplied_by TEXT NOT NULL,
+    offer TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -152,7 +158,7 @@ def setting(conn, key: str, default: str | None = None) -> str | None:
     return row["value"] if row else default
 
 
-TABLES = ("audit_log", "approvals", "outbox", "invitations", "rsvps", "rounds", "trips",
+TABLES = ("supplied_offers", "audit_log", "approvals", "outbox", "invitations", "rsvps", "rounds", "trips",
           "identities", "players", "settings")
 
 

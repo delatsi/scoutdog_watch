@@ -39,16 +39,19 @@ def rejections(t: TeeTime, c: Criteria) -> list[str]:
         out.append("before_window")
     if c.latest and start > c.latest:
         out.append("after_window")
+    real = t.data_status != "fixture"   # real pages often omit fields; flag, do not guess
     if c.max_distance_miles is not None:
         if t.distance_miles is None:
-            out.append("distance_unknown")
+            if not real:
+                out.append("distance_unknown")
         elif t.distance_miles > c.max_distance_miles:
             out.append("too_far")
     if t.players_listed is None:
-        out.append("seats_unknown")
+        if not real:
+            out.append("seats_unknown")
     elif t.players_listed < c.group_size:
         out.append("not_enough_listed_seats")
-    if c.holes and t.holes != c.holes:
+    if c.holes and t.holes is not None and t.holes != c.holes:
         out.append("wrong_hole_count")
     if c.walking and t.walking_allowed is not True:
         out.append("walking_not_confirmed")
@@ -117,7 +120,24 @@ def describe(t: TeeTime) -> dict:
                          if t.data_status == "fixture"
                          else "as listed by source at observed_at; unconfirmed"),
         "flags": list(t.flags),
+        "confirm_before_booking": _unknowns(t),
     }
+
+
+def _unknowns(t: TeeTime) -> list[str]:
+    """What the source did not show. Listed for the user; never filled in."""
+    if t.data_status == "fixture":
+        return []
+    out = ["availability and price may have changed since observed_at"]
+    if t.fees_cents is None:
+        out.append("fees were not shown; the total may be higher")
+    if t.players_listed is None:
+        out.append("player count was not shown; confirm it fits the group")
+    if t.holes is None:
+        out.append("number of holes was not shown")
+    if t.distance_miles is None:
+        out.append("distance is unknown")
+    return out
 
 
 def plain(reason: str) -> str:

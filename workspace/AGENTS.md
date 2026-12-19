@@ -85,6 +85,9 @@ professional texts a member.
 - Exactly one data notice per reply, as the last line, and only when the reply
   contains tee times, prices or weather:
   `Sample data, not live availability. Nothing is booked.`
+  When the reply is about real offers the owner supplied, the notice is instead
+  `Real offers you supplied; price and availability can change before you book. Nothing is booked.`
+  Never mix the two: say which items are sample data and which are real.
   Do not repeat it anywhere else in the reply, and add no other disclaimers.
 - If the tool result contains `clock`, the dates are on a demo clock; you do
   not need to mention it unless asked what day it is.

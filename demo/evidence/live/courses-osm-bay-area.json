@@ -1,0 +1,349 @@
+{
+ "data_status": "live-observed",
+ "source": "OpenStreetMap via Overpass API (\u00a9 OpenStreetMap contributors, ODbL)",
+ "retrieved_at": "2026-12-19T07:17:03+00:00",
+ "retrieval": "response downloaded separately by the operator, then parsed",
+ "osm_data_as_of": "2026-12-19T07:15:03Z",
+ "center": {
+  "lat": 37.7749,
+  "lon": -122.4194
+ },
+ "radius_miles": 19.9,
+ "distance_basis": "straight-line miles from the home point, computed",
+ "tee_times": "NOT INCLUDED: this source lists courses, not tee times or prices",
+ "courses": [
+  {
+   "course_name": "Presidio Golf Course",
+   "lat": 37.79163,
+   "lon": -122.46654,
+   "distance_miles": 2.8,
+   "website": "https://www.presidiogolf.com/",
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Gleneagles Golf Course",
+   "lat": 37.71512,
+   "lon": -122.42004,
+   "distance_miles": 4.1,
+   "website": "https://www.gleneaglesgolfsf.com/",
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Lincoln Park Golf Course",
+   "lat": 37.78419,
+   "lon": -122.49915,
+   "distance_miles": 4.4,
+   "website": null,
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Golden Gate Park Golf Course",
+   "lat": 37.76833,
+   "lon": -122.50504,
+   "distance_miles": 4.7,
+   "website": "https://goldengateparkgolf.com/",
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "TPC Harding Park",
+   "lat": 37.72181,
+   "lon": -122.49163,
+   "distance_miles": 5.4,
+   "website": "https://tpc.com/tpc-harding-park-golf",
+   "access": null,
+   "holes": "27_hole"
+  },
+  {
+   "course_name": "San Francisco Golf Club",
+   "lat": 37.7097,
+   "lon": -122.47778,
+   "distance_miles": 5.5,
+   "website": null,
+   "access": "private",
+   "holes": null
+  },
+  {
+   "course_name": "Olympic Club Lake Course",
+   "lat": 37.71043,
+   "lon": -122.49238,
+   "distance_miles": 6.0,
+   "website": "https://www.olyclub.com/",
+   "access": "private",
+   "holes": null
+  },
+  {
+   "course_name": "Lake Merced Golf and Country Club",
+   "lat": 37.6989,
+   "lon": -122.4755,
+   "distance_miles": 6.1,
+   "website": "https://www.lmgc.org/",
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Olympic Club Golf Course",
+   "lat": 37.70906,
+   "lon": -122.49368,
+   "distance_miles": 6.1,
+   "website": "https://www.olyclub.com/",
+   "access": "private",
+   "holes": null
+  },
+  {
+   "course_name": "California Golf Club of San Francisco",
+   "lat": 37.64867,
+   "lon": -122.44106,
+   "distance_miles": 8.8,
+   "website": "https://www.calclub.org/",
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Corica Park Golf Course",
+   "lat": 37.73796,
+   "lon": -122.23243,
+   "distance_miles": 10.5,
+   "website": "https://www.coricapark.com/",
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Claremont Country Club",
+   "lat": 37.83784,
+   "lon": -122.24289,
+   "distance_miles": 10.6,
+   "website": "https://www.invitedclubs.com/",
+   "access": "private",
+   "holes": null
+  },
+  {
+   "course_name": "Sharp Park Golf Course",
+   "lat": 37.62545,
+   "lon": -122.4861,
+   "distance_miles": 11.0,
+   "website": "https://sfrecpark.org/Facilities/Facility/Details/Sharp-Park-Golf-Course-42",
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Mill Valley Golf Course",
+   "lat": 37.91253,
+   "lon": -122.5346,
+   "distance_miles": 11.4,
+   "website": "https://www.mvgolfcourse.org/",
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Green Hills Country Club",
+   "lat": 37.60363,
+   "lon": -122.40947,
+   "distance_miles": 11.8,
+   "website": "https://www.greenhillscc.com/",
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Montclair Golf Course",
+   "lat": 37.8189,
+   "lon": -122.20884,
+   "distance_miles": 11.9,
+   "website": "https://montclairgc.com/",
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Tilden Park Golf Course",
+   "lat": 37.88936,
+   "lon": -122.24204,
+   "distance_miles": 12.5,
+   "website": "https://www.tildenparkgc.com",
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Berkeley Country Club",
+   "lat": 37.93264,
+   "lon": -122.30177,
+   "distance_miles": 12.6,
+   "website": "https://www.berkeleycountryclub.com/",
+   "access": "private",
+   "holes": null
+  },
+  {
+   "course_name": "Metropolitan Golf Links",
+   "lat": 37.71969,
+   "lon": -122.19637,
+   "distance_miles": 12.8,
+   "website": "https://www.playmetro.com/",
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Marina Golf Course",
+   "lat": 37.69607,
+   "lon": -122.1846,
+   "distance_miles": 13.9,
+   "website": "https://www.monarchbaygc.com/",
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Poplar Creek Golf Course",
+   "lat": 37.58451,
+   "lon": -122.32261,
+   "distance_miles": 14.2,
+   "website": "https://poplarcreekgolf.com/",
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Burlingame Country Club",
+   "lat": 37.5701,
+   "lon": -122.36351,
+   "distance_miles": 14.5,
+   "website": null,
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Tony Lema Golf Course",
+   "lat": 37.6866,
+   "lon": -122.17794,
+   "distance_miles": 14.5,
+   "website": "https://www.monarchbaygc.com/",
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Orinda Country Club",
+   "lat": 37.893,
+   "lon": -122.19389,
+   "distance_miles": 14.8,
+   "website": null,
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Crystal Springs Golf Course",
+   "lat": 37.55609,
+   "lon": -122.383,
+   "distance_miles": 15.2,
+   "website": "https://www.playcrystalsprings.com/",
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Peacock Gap Golf Country Club",
+   "lat": 37.99221,
+   "lon": -122.46649,
+   "distance_miles": 15.2,
+   "website": null,
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Richmond Country Club",
+   "lat": 37.98933,
+   "lon": -122.34794,
+   "distance_miles": 15.3,
+   "website": null,
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Moraga Country Club",
+   "lat": 37.83707,
+   "lon": -122.14586,
+   "distance_miles": 15.5,
+   "website": "https://www.moragacc.com/",
+   "access": "private",
+   "holes": null
+  },
+  {
+   "course_name": "Sequoyah Country Club",
+   "lat": 37.76511,
+   "lon": -122.13503,
+   "distance_miles": 15.5,
+   "website": "https://www.sequoyahcc.com/",
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Mariners Point Golf Center",
+   "lat": 37.57316,
+   "lon": -122.28237,
+   "distance_miles": 15.8,
+   "website": "https://www.marinerspoint.com/",
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Lake Chabot Golf Course",
+   "lat": 37.74193,
+   "lon": -122.12133,
+   "distance_miles": 16.4,
+   "website": null,
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Peninsula Golf and Country Club",
+   "lat": 37.54167,
+   "lon": -122.32376,
+   "distance_miles": 16.9,
+   "website": null,
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Meadow Club",
+   "lat": 37.96966,
+   "lon": -122.61642,
+   "distance_miles": 17.2,
+   "website": "https://www.meadowclub.com/",
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Skywest Golf Course",
+   "lat": 37.66303,
+   "lon": -122.13272,
+   "distance_miles": 17.5,
+   "website": "https://www.haywardrec.com/skywest_course/",
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "McInnis Golf Course",
+   "lat": 38.0218,
+   "lon": -122.52026,
+   "distance_miles": 17.9,
+   "website": "https://www.mcinnisparkgolfcenter.com/",
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Redwood Canyon Golf Course",
+   "lat": 37.73108,
+   "lon": -122.08381,
+   "distance_miles": 18.6,
+   "website": "https://www.redwoodcanyongolf.com",
+   "access": null,
+   "holes": null
+  },
+  {
+   "course_name": "Franklin Canyon Golf Course",
+   "lat": 38.00519,
+   "lon": -122.22012,
+   "distance_miles": 19.3,
+   "website": "https://www.franklincanyongolf.com/",
+   "access": null,
+   "holes": null
+  }
+ ]
+}

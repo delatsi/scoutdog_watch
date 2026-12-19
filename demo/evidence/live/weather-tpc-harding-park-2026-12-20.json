@@ -1,0 +1,19 @@
+{
+ "data_status": "live-observed",
+ "source": "US National Weather Service forecast (api.weather.gov, public domain)",
+ "source_url": "https://api.weather.gov/gridpoints/MTR/82,103/forecast",
+ "retrieved_at": "2026-12-19T07:29:26+00:00",
+ "place": "TPC Harding Park",
+ "lat": 37.72181,
+ "lon": -122.49163,
+ "date": "2026-12-20",
+ "available": true,
+ "label": "LIVE FORECAST: National Weather Service, retrieved 2026-12-19T07:29:26+00:00; forecasts change",
+ "high_f": 62,
+ "low_f": 42,
+ "low_basis": "overnight low after the round",
+ "rain_chance_pct": 99,
+ "wind_mph": 25,
+ "summary": "Mostly Cloudy then Light Rain",
+ "period": "Sunday"
+}

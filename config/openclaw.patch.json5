@@ -41,7 +41,7 @@
   },
   tools: {
     elevated: { enabled: false },   // no "run on host" escape hatch for exec
-    sandbox: { tools: { allow: ["exec", "process", "read", "ls", "session_status"] } },
+    sandbox: { tools: { allow: ["exec", "process", "read", "ls", "session_status", "live_lookup"] } },
   },
   plugins: {
     entries: {

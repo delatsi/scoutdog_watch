@@ -1,0 +1,24 @@
+Run: openclaw --profile sundayclub agent --agent main --session-id live-check-3 (through the Gateway;
+tool calls in the OpenShell sandbox; live_lookup executed operator-side). 2026-12-19 ~07:30 UTC.
+Model: openai/gpt-6-astra.
+
+PROMPT
+What real golf courses are near me? Then get the real forecast for TPC Harding Park this Sunday, 2026-12-20.
+
+REPLY (verbatim)
+The closest courses include Presidio, Gleneagles and Lincoln Park; Harding Park is 5.4 miles away.
+
+**Nearby real courses** — straight-line distances from your saved San Francisco home point:
+- Presidio Golf Course — 2.8 miles
+- Gleneagles Golf Course — 4.1 miles
+- Lincoln Park Golf Course — 4.4 miles
+- Golden Gate Park Golf Course — 4.7 miles
+- TPC Harding Park — 5.4 miles
+
+Source: saved OpenStreetMap results; the fresh lookup failed. This list has no tee times or prices.
+
+**Harding Park — Sunday, Dec 20:** Mostly cloudy, then light rain. High **62°F**, **99% rain chance**, winds **25 mph**; overnight low **42°F**.
+
+National Weather Service, retrieved Friday, Dec 18 at 11:29 pm PT.
+
+Send me what you see on a booking page and I’ll rank it.

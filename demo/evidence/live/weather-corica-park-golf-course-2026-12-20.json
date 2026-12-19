@@ -1,0 +1,19 @@
+{
+ "data_status": "live-observed",
+ "source": "US National Weather Service forecast (api.weather.gov, public domain)",
+ "source_url": "https://api.weather.gov/gridpoints/MTR/91,102/forecast",
+ "retrieved_at": "2026-12-19T07:22:25+00:00",
+ "place": "Corica Park Golf Course",
+ "lat": 37.73796,
+ "lon": -122.23243,
+ "date": "2026-12-20",
+ "available": true,
+ "label": "LIVE FORECAST: National Weather Service, retrieved 2026-12-19T07:22:25+00:00; forecasts change",
+ "high_f": 61,
+ "low_f": 45,
+ "low_basis": "overnight low after the round",
+ "rain_chance_pct": 97,
+ "wind_mph": 23,
+ "summary": "Mostly Cloudy then Light Rain",
+ "period": "Sunday"
+}

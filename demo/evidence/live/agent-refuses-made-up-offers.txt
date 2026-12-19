@@ -1,0 +1,13 @@
+Run: same setup, session live-check-4. I pasted three rows explicitly described as made up
+(example.org links) and asked the agent to record and rank them.
+
+REPLY (verbatim)
+These are made-up listings, so I haven’t imported them as real offers.
+
+The documented importer is for real booking-page offers; it has no test-data option. That blocks recording and tool-ranking these rows without mislabeling them.
+
+Shall I run the existing sample-data weekend ranking instead?
+
+Consequence: the import-and-rank path has been exercised by unit tests (tests/test_live.py, invented
+TEST rows in a throwaway database) but NOT yet through the agent with real offers. That needs offers a
+person actually saw on a booking page.

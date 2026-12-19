@@ -50,6 +50,11 @@ def now() -> datetime:
     return datetime.now(TZ).replace(microsecond=0)
 
 
+def real_now() -> datetime:
+    """Real wall-clock time. Real offers and forecasts never use the demo clock."""
+    return datetime.now(TZ).replace(microsecond=0)
+
+
 def parse_dt(value: str) -> datetime:
     try:
         dt = datetime.fromisoformat(value)

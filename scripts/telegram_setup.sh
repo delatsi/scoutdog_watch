@@ -39,7 +39,7 @@ PY
 $OC plugins inspect sunday-club-identity --json >/dev/null 2>&1 \
   || $OC plugins install --link ./plugins/sunday-club-identity --force --accept-capabilities 2>&1 | clean | tail -1
 $OC plugins enable sunday-club-identity 2>&1 | clean | tail -1
-echo '{"plugins":{"entries":{"sunday-club-identity":{"enabled":true,"hooks":{"allowConversationAccess":true}}}}}' \
+echo '{"plugins":{"entries":{"sunday-club-identity":{"enabled":true,"hooks":{"allowConversationAccess":true},"config":{"repoRoot":"'"$REPO"'"}}}}}' \
   | $OC config patch --stdin 2>&1 | clean | tail -1
 # Fail closed: without the admission hook, open DMs would let anyone reach the model.
 if $OC plugins inspect sunday-club-identity --runtime --json 2>/dev/null | grep -q '"before_dispatch"'; then

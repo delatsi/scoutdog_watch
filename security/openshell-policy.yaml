@@ -1,8 +1,8 @@
 # OpenShell sandbox policy for The Sunday Club tool execution.
 # Filesystem: system paths and the tool's code (/opt/sunday-club) read-only,
 # the workspace and /tmp read-write. /opt/forbidden is not listed at all.
-# Network: no rules, so every outbound connection is denied. The tool is
-# fixture-only and needs no egress.
+# Network: no rules, so every outbound connection is denied. Live lookups (weather,
+# course names) run operator-side through the Gateway live_lookup tool, not here.
 version: 1
 filesystem_policy:
   include_workdir: true

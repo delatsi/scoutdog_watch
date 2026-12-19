@@ -1,6 +1,22 @@
 {
   "id": "sunday-club-identity",
-  "name": "Sunday Club sender identity",
-  "activation": { "onStartup": true },
-  "configSchema": { "type": "object", "additionalProperties": false }
+  "name": "Sunday Club identity, private-beta gate and live lookup",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "repoRoot": {
+        "type": "string",
+        "description": "Absolute path of the Sunday Club repository (operator side)."
+      }
+    }
+  },
+  "contracts": {
+    "tools": [
+      "live_lookup"
+    ]
+  }
 }

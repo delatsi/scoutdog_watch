@@ -6,8 +6,18 @@ import json
 from . import util
 
 
-def weather_for(destination: str, day) -> dict:
-    """Fixture weather for a destination and date, or an explicit 'unavailable'."""
+def weather_for(destination: str | None, day, course: str | None = None) -> dict:
+    """A recent live forecast for the course if one is on file; otherwise fixture
+    weather for the destination; otherwise an explicit 'unavailable'."""
+    if course:
+        from . import live
+        match = live.find_course(course)
+        w = live.cached_forecast(match["course_name"] if match else course, day)
+        if w:
+            return w
+    if not destination:
+        return {"available": False, "data_status": "none",
+                "note": f"no forecast on file for {course} on {day.isoformat()}"}
     raw = json.loads((util.fixtures_dir() / "weather.json").read_text())
     key = f"{destination.lower()}|{day.isoformat()}"
     row = raw["days"].get(key)

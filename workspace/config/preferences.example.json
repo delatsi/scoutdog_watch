@@ -9,5 +9,10 @@
  },
  "max_distance_miles": 25,
  "holes": 18,
- "timezone": "America/Los_Angeles"
+ "timezone": "America/Los_Angeles",
+ "home_point": {
+  "lat": 37.7749,
+  "lon": -122.4194,
+  "label": "San Francisco city centre (an example public point, not an address)"
+ }
 }
