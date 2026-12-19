@@ -30,6 +30,12 @@ print(json.dumps({
   "bindings": [{"agentId": "main", "match": {"channel": "telegram", "accountId": "default"}}],
 }))
 PY
+# Operator-side plugin: attaches the Gateway-verified sender to every tool call.
+$OC plugins inspect sunday-club-identity --json >/dev/null 2>&1 \
+  || $OC plugins install --link ./plugins/sunday-club-identity --force --accept-capabilities 2>&1 | clean | tail -1
+$OC plugins enable sunday-club-identity 2>&1 | clean | tail -1
+echo '{"plugins":{"entries":{"sunday-club-identity":{"enabled":true,"hooks":{"allowConversationAccess":true}}}}}' \
+  | $OC config patch --stdin 2>&1 | clean | tail -1
 $OC config validate | clean | tail -1
 DEMO_NOW="${DEMO_NOW:-2026-12-17T09:00:00}"
 sc reset --seed --identities "$IDS" --demo-now "$DEMO_NOW" | grep -E 'identity_mode|channel_identities'

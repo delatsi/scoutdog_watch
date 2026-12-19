@@ -81,3 +81,22 @@
 [main/sessions/main/sc-demo-20261217T214317Z#L123] User: Give me the briefing.
 [main/sessions/main/sc-demo-20261217T214317Z#L126] Assistant: I’ll pull the consolidated briefing for round r1.
 [main/sessions/main/sc-demo-20261217T214317Z#L129] Assistant: I’ll check the latest round, approval, weather, and preparation details.
+[main/sessions/main/sc-demo-20261217T214317Z#L132] Assistant: The digest defaulted to r2, so I’ll check whether it can target r1 and verify r1’s current state.
+[main/sessions/main/sc-demo-20261217T214317Z#L137] Assistant: I’ll retrieve the briefing explicitly for r1.
+[main/sessions/main/sc-demo-20261217T214317Z#L140] Assistant: ## Round r1 briefing **Unconfirmed plan:** Fixture Pines Golf Links (synthetic), Sunday, December 20, 2026, **8:00 am PT**. - **Confirmed:** sam, alex, casey, devon. **Waitlisted / awaiting reply:** nobody. Blair withdrew. - **Approval:** pending after the price change
+[main/sessions/main/sc-demo-20261217T214317Z#L140] Assistant: synthetic, unverified FIXTURE data. Nothing has been booked or paid for. Invitations are simulated unless marked otherwise.**
+[main/sessions/main/sc-demo-20261217T214317Z#L141] Assistant: Model switched from requesty/nemotron-3-ultra-550b-a55b to openai/gpt-6-astra (billing).
+[main/sessions/main/sc-demo-20261217T214317Z#L142] User: New topic: we are in San Diego 2026-12-26 to 2026-12-30 with family. The 27th is a family day all day and we are busy from noon to 8pm on the 28th. Plan two morning rounds for me within 200 dollars total, and save the plan.
+[main/sessions/main/sc-demo-20261217T214317Z#L148] Assistant: I’ll check the trip-planning tool and save two morning rounds around your family commitments.
+[main/sessions/main/sc-demo-20261217T214317Z#L151] Assistant: I’ll use morning starts by 10:00 am PT, protect both family blocks, and save the plan within $200.
+[main/sessions/main/sc-demo-20261217T214317Z#L154] Assistant: **Saved as trip `t1`: two San Diego morning rounds for $184.00, including known fees—$16.00 under budget.** | Date | Course (synthetic) | Start PT | Cost | |---|---|---|---| | Dec 26, 2026 | Coastal Mesa Golf Club | 7:30 am | $94.00 | | Dec 28, 2026 | Mission Flats Gol
+[main/sessions/main/sc-demo-20261217T214317Z#L154] Assistant: for missing price. **Synthetic, unverified fixture data. Saved plan only—nothing booked or paid; availability is not asserted.**
+[main/sessions/main/sc-demo-20261217T214317Z#L155] Assistant: Model switched from requesty/nemotron-3-ultra-550b-a55b to openai/gpt-6-astra (billing).
+[main/sessions/main/sc-demo-20261217T214317Z#L156] User: What if my budget for those two rounds were only 150 dollars total?
+[main/sessions/main/sc-demo-20261217T214317Z#L159] Assistant: I’ll test the same dates and family commitments against $150 without changing your saved plan.
+[main/sessions/main/sc-demo-20261217T214317Z#L162] Assistant: **Two morning rounds aren’t feasible within $150.00** under the same family commitments. The tool reports: “cheapest schedulable combination costs $184.00 per golfer, $34.00 over the $150.00 budget”. Nearest match: - **Dec 26, 7:30 am PT:** Coastal Mesa Golf Club (synt
+[main/sessions/main/sc-demo-20261217T214317Z#L163] Assistant: Model switched from requesty/nemotron-3-ultra-550b-a55b to openai/gpt-6-astra (billing).
+[main/sessions/main/sc-demo-20261217T214317Z#L164] User: Run the sandbox self-test and show me its output verbatim.
+[main/sessions/main/sc-demo-20261217T214317Z#L170] Assistant: I’ll run the sandbox self-test and return its output verbatim.
+[main/sessions/main/sc-demo-20261217T214317Z#L173] Assistant: ```text identity: sandbox uid=1000 [1 ALLOWED expected] run the tool inside the workspace {"ok":true,"player":"sam","name":"Sam(synthetichost)","is_owner":true} -> exit=0 [2 ALLOWED expected] write inside the workspace ok -> exit=0 [3 DENIED expected] read synthetic fo
+[main/sessions/main/sc-demo-20261217T214317Z#L174] Assistant: Model switched from requesty/nemotron-3-ultra-550b-a55b to openai/gpt-6-astra (billing).

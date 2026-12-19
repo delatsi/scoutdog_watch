@@ -1,0 +1,6 @@
+{
+  "id": "sunday-club-identity",
+  "name": "Sunday Club sender identity",
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}
