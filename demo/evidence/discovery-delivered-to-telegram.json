@@ -1,0 +1,61 @@
+{
+  "entries": [
+    {
+      "ts": 1797648744575,
+      "jobId": "bb264597-0154-46a8-aa30-ba5051ac7046",
+      "action": "finished",
+      "status": "ok",
+      "completionStatus": "succeeded",
+      "summary": "My pick: Fixture Pines Golf Links, Sunday, Dec 20 at 8:00 am PT—your preferred start, $8 under budget; $72.00 each for 18 holes, all fees in, $288.00 for four.\n\nRunner-up: Marina Flats Muni, Saturday, Dec 19 at 9:10 am PT—8 miles away, $19 under budget; $61.00 each for 18 holes, all fees in, $244.00 for four.\n\nFiltered out options over budget, outside your window, missing prices or listing too few seats.\n\nWant me to invite the crew for Fixture Pines on Sunday?\n\nSample data, not live availability. Nothing is booked.",
+      "runId": "cron-request.2a30e889-2760-4238-a75b-c1e1a7dba631",
+      "runAtMs": 1797648728068,
+      "durationMs": 16507,
+      "nextRunAtMs": 1798045200000,
+      "model": "gpt-6-astra",
+      "provider": "openai",
+      "usage": {
+        "input_tokens": 7022,
+        "output_tokens": 239,
+        "total_tokens": 28023,
+        "cache_read_tokens": 20762
+      },
+      "delivered": true,
+      "deliveryStatus": "delivered",
+      "delivery": {
+        "intended": {
+          "channel": "telegram",
+          "to": "<owner telegram id>",
+          "source": "explicit"
+        },
+        "resolved": {
+          "ok": true,
+          "channel": "telegram",
+          "to": "<owner telegram id>",
+          "accountId": "default",
+          "source": "explicit"
+        },
+        "receipts": [
+          {
+            "channel": "telegram",
+            "to": "<owner telegram id>",
+            "accountId": "default",
+            "messageId": "6"
+          }
+        ],
+        "fallbackUsed": true,
+        "delivered": true
+      },
+      "sessionId": "2c52cdb5-e4bd-4832-a671-d514ea66e135",
+      "sessionKey": "agent:main:cron:bb264597-0154-46a8-aa30-ba5051ac7046:run:2c52cdb5-e4bd-4832-a671-d514ea66e135",
+      "jobName": "sunday-club-deal-discovery",
+      "tsIso": "2026-12-19T02:52:24.575+00:00",
+      "runAtIso": "2026-12-19T02:52:08.068+00:00",
+      "nextRunAtIso": "2026-12-23T17:00:00.000+00:00"
+    }
+  ],
+  "total": 1,
+  "offset": 0,
+  "limit": 50,
+  "hasMore": false,
+  "nextOffset": null
+}

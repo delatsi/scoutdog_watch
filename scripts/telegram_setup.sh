@@ -20,8 +20,13 @@ print(json.dumps({
     # Only the owner may DM the bot; only the listed accounts are heard in the group.
     "dmPolicy": "allowlist", "allowFrom": owner,
     "groupPolicy": "allowlist", "groupAllowFrom": sorted(ids),
-    "groups": {str(cfg["group_chat_id"]): {"requireMention": False}},
+    # No group until one is listed: direct messages with the owner only.
+    **({"groups": {str(cfg["group_chat_id"]): {"requireMention": False}}}
+       if cfg.get("group_chat_id") else {}),
   }},
+  # Deliver the agent's final text as the chat reply (the sandboxed tool policy
+  # has no message tool, so "message_tool" mode would keep replies private).
+  "messages": {"visibleReplies": "automatic", "groupChat": {"visibleReplies": "automatic"}},
   "bindings": [{"agentId": "main", "match": {"channel": "telegram", "accountId": "default"}}],
 }))
 PY
