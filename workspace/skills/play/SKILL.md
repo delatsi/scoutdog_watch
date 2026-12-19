@@ -58,7 +58,22 @@ sunday-club play import --offers '[{"course_name":"<as shown>","date":"YYYY-MM-D
 - Leave out any field the page did not show (`fees_usd`, `fees_included`,
   `holes`, `players`). Never guess a price, fee, seat count or time. If you
   cannot read a value in a screenshot, ask the owner for it.
-- `url` is required. If the owner did not give the page link, ask for it.
+- `url`: include the page link when the owner gave one. A phone-app screenshot
+  has none: leave `url` out and set `"supplied_as":"app screenshot"`. For pasted
+  text without a link, ask for the link.
+- Reading a screenshot: take the course name, time, price, distance (as
+  `distance_miles`) and source name exactly as shown. "Rate is inclusive of ...
+  fee" means `"fees_included": true`. A time range ("1:24PM - 1:33PM"): use the
+  first time and put the range in `notes`. Use 24-hour `HH:MM`.
+- The date must be certain. If it is cut off ("Sun, Dec…") or missing, show the
+  owner what you read, with prices, and ask only for the date. Do not use the
+  real-offers notice yet, and do not call anything recorded.
+- Once you have the date, always run `play import` and then `play deals --source
+  supplied`. Your reply comes from that result, never from your own reading of
+  the picture. If nothing fits the owner's saved preferences, say why in a few
+  words ("all four are afternoon times and over 50 miles away") and offer one
+  wider search, for example:
+  `sunday-club play search --provider supplied --destination "bay area" --from D --to D --latest 15:00 --max-distance 75 --group-size 4`
 - You cannot open links. Do not say you checked a page.
 
 Then rank with the owner's preferences:

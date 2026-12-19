@@ -49,6 +49,17 @@ class SuppliedOffers(ClubCase):
             self.assertEqual(code, 2, bad)
         self.assertEqual(self.ok("play", "offers")["offers"], [])
 
+    def test_app_screenshot_may_omit_the_link_and_says_so(self):
+        code, out = self.imp(offer(url=None, supplied_as="app screenshot", fees_included=True,
+                                   distance_miles=58, source_name="Test App"))
+        self.assertEqual(code, 0, out)
+        o = out["stored"][0]
+        self.assertIsNone(o["booking_url"])
+        self.assertIn("no_page_link", o["flags"])
+        self.assertIn("no page link", " ".join(o["confirm_before_booking"]))
+        self.assertEqual(o["distance_miles"], 58.0)
+        self.assertEqual(o["fees_cents"], 0)
+
     def test_ranking_uses_the_same_scoring_and_flags_unknowns(self):
         self.imp(offer(course_name="Test Meadow GC", price_usd="64", fees_included=True,
                        players=4, holes=18, distance_miles=9),

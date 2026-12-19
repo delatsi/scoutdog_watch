@@ -11,3 +11,5 @@ workspace/config/*.json
 *.log
 .venv/
 config/channel-identities.json
+.openclaw/
+workspace/media/

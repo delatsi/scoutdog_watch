@@ -137,6 +137,8 @@ def _unknowns(t: TeeTime) -> list[str]:
         out.append("number of holes was not shown")
     if t.distance_miles is None:
         out.append("distance is unknown")
+    if t.booking_url is None:
+        out.append("no page link was supplied; find the offer again in the app or site")
     return out
 
 

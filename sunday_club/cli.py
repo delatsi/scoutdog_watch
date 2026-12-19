@@ -222,7 +222,7 @@ def cmd_play_import(conn, args):
             src = " ".join(str(o.get("source_name") or "").split())[:60]
             if not name or not src or not o.get("date") or not o.get("time"):
                 raise AppError("invalid_offer",
-                               "each offer needs course_name, date, time, source_name and url")
+                               "each offer needs course_name, date, time and source_name")
             start = util.parse_dt(f"{util.parse_date(str(o['date'])).isoformat()}T"
                                   f"{util.parse_time(str(o['time'])).strftime('%H:%M')}")
             flags = []
@@ -245,21 +245,30 @@ def cmd_play_import(conn, args):
                 seen, seen_basis = util.real_now().isoformat(), "time the offer was supplied"
             dist, coords, dist_basis = None, None, None
             if isinstance(o.get("distance_miles"), (int, float)) and 0 <= o["distance_miles"] <= 500:
-                dist, dist_basis = float(o["distance_miles"]), "stated by the user"
+                dist, dist_basis = float(o["distance_miles"]), "as shown on the source (from its own search location)"
             else:
                 match = live.find_course(name)
                 if match:
                     dist, coords = match["distance_miles"], {"lat": match["lat"], "lon": match["lon"]}
                     dist_basis = f"straight-line from home point to '{match['course_name']}' ({live.OSM_SOURCE})"
+            how = " ".join(str(o.get("supplied_as") or "not stated").split())[:40]
+            if o.get("url"):
+                url = _clean_url(o["url"])
+            elif "screenshot" in how.lower():
+                url = None    # a phone-app screenshot has no page link; say so, do not invent one
+                flags.append("no_page_link")
+            else:
+                raise AppError("invalid_offer", "each offer needs the https:// page it was seen on "
+                               "(only a screenshot may omit it: set supplied_as to 'app screenshot')")
             n += 1
             oid = f"us-{n}"
             rec = {"course_name": name, "start_at": start.isoformat(), "price_cents": price,
                    "fees_cents": fees, "fees_included": included, "holes": holes, "players": players,
-                   "source_name": src, "url": _clean_url(o.get("url")), "observed_at": seen,
+                   "source_name": src, "url": url, "observed_at": seen,
                    "observed_at_basis": seen_basis,
                    "destination": " ".join(str(o.get("destination") or prefs["home_destination"]).lower().split()),
                    "distance_miles": dist, "distance_basis": dist_basis, "coords": coords,
-                   "supplied_as": " ".join(str(o.get("supplied_as") or "not stated").split())[:40],
+                   "supplied_as": how,
                    "notes": o.get("notes"), "flags": flags}
             conn.execute("INSERT INTO supplied_offers VALUES (?,?,?,?)",
                          (oid, util.real_now().isoformat(), a["id"], json.dumps(rec, sort_keys=True)))
