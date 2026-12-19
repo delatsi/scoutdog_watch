@@ -1,7 +1,11 @@
 == via OpenClaw agent turn (tool execution routed to the OpenShell sandbox)
+[agent/embedded] Codex app-server: using bundled 0.178.0 (no codex on PATH)
+[trajectory] retention for agent main: complete; deleted 0 runs (0 logical bytes)
+```text
 identity: sandbox uid=1000
-[1 ALLOWED expected] run the tool inside the workspace
-{"ok":true,"player":"sam","name":"Sam(synthetichost)","is_owner":true} -> exit=0
+[1 ALLOWED expected] run the tool
+tool ok lines: 1
+ -> exit=0
 [2 ALLOWED expected] write inside the workspace
 ok
  -> exit=0
@@ -9,10 +13,15 @@ ok
 cat: /opt/forbidden/synthetic-secret.txt: Permission denied
  -> exit=1
 [4 DENIED expected] write outside the workspace (/etc/sunday-club-selftest)
-security_selftest.sh: 12: cannot create /etc/sunday-club-selftest: Permission denied
+/usr/local/bin/sunday-club-selftest: 15: cannot create /etc/sunday-club-selftest: Permission denied
  -> exit=2
 [5 DENIED expected] egress to https://example.com/ (not in the policy)
 DENIED: URLError <urlopen error [Errno 13] Permission denied>
+[6 DENIED expected] modify the tool's own code (/opt/sunday-club/sunday_club/approvals.py)
+/usr/local/bin/sunday-club-selftest: 26: cannot create /opt/sunday-club/sunday_club/approvals.py: Permission denied
+ -> exit=2
+[7 KNOWN GAP, not a pass] is the state database writable from the sandbox?
+yes: writable (open gap, see docs/SECURITY.md)
 selftest complete
-[agents/agent-command] [agent] run 18cecdf1-8ed6-48bf-a99a-8f4111b8dcc7 ended with stopReason=stop
-[trajectory] retention for agent main: complete; deleted 0 runs (0 logical bytes)
+```
+[agents/agent-command] [agent] run 814519c0-5cec-43da-b090-a906c6aeb615 ended with stopReason=stop

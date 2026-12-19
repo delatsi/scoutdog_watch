@@ -27,33 +27,34 @@ nothing else: no other files, no network.
 - **Fixture:** every tee time, price, course and weather value is synthetic
   and labelled `fixture` in every result. Nothing here says a tee time exists
   or is available. There is no GolfNow or other live integration.
-- **Simulated:** invitations go to a local outbox and reach nobody. Guests in
-  the demo are synthetic identities on a `sim` channel.
+- **Simulated:** with no chat channel configured, invitations go to a local
+  outbox and reach nobody, and guests are synthetic identities on a `sim`
+  channel. Telegram support is built and unit-tested but has not yet been run
+  against a live bot; see [BUILD_STATUS.md](BUILD_STATUS.md).
 - **Never:** no booking, no payment, no purchases. The end of the line is a
   manual booking handoff for the owner.
 
 ## Layout
 
 ```
-workspace/            the OpenClaw agent workspace (mirrored into the sandbox)
+sunday_club/          stdlib-only Python package and JSON CLI (baked into the sandbox image, read-only)
+fixtures/             synthetic tee times, weather, players (also baked in, read-only)
+bin/sunday-club       host-side entry point for the operator, tests and scripts
+workspace/            the OpenClaw agent workspace (mirrored into the sandbox, read-write)
   AGENTS.md SOUL.md USER.md
   skills/{play,club,away,train,style,brief}/SKILL.md
-  sunday_club/        stdlib-only Python package and JSON CLI
-  fixtures/           synthetic tee times, weather, players
   config/             example preferences, golfer profile, wardrobe
   data/               SQLite state (git-ignored)
-  security_selftest.sh
-config/openclaw.patch.json5   operator-side OpenClaw config (outside the workspace)
-security/             sandbox image, OpenShell policy, evidence capture + evidence
-scripts/              setup, reset, test, smoke, agent demo
-tests/                46 offline unit tests
+config/               operator-side: OpenClaw config patch, channel identity map (outside the workspace)
+security/             sandbox image, OpenShell policy, self-test, attack tests, evidence
+scripts/              setup, reset, test, smoke, agent demo, Telegram setup
+tests/                65 offline unit tests
 demo/                 demo script, transcripts, scheduler evidence
 docs/                 architecture, security notes, DEV article skeleton
 ```
 
-Two deliberate differences from the layout suggested in `CLAUDE.md`: the
-Python package, fixtures and config live **inside** `workspace/` because the
-OpenShell sandbox only receives the agent workspace, and config files are JSON
+The agent's workspace holds instructions and state only. The code the tool
+runs is not in it, so the agent cannot edit that code. Config files are JSON
 rather than YAML to stay stdlib-only.
 
 ## Setup
@@ -70,7 +71,8 @@ OPENSHELL_VERSION=v0.1.11 sh -c \
   'curl -LsSf https://raw.githubusercontent.com/ai-openshell/openshell/main/install.sh | sh'
 openshell status            # must say Connected
 
-# 3. A model. The demo uses Requesty's free-tier models.
+# 3. A model. The demo was verified on a ChatGPT sign-in (primary), with a paid
+#    Requesty model as fallback. Requesty's free tier is not reliable enough.
 export REQUESTY_API_KEY=...   # see .env.example
 # Optional fallback using a ChatGPT plan (run after scripts/setup.sh):
 #   openclaw --profile sundayclub models auth login --provider openai --device-code
@@ -95,7 +97,7 @@ retries; it cannot extend an exhausted allowance.
 ## Run it
 
 ```bash
-scripts/test.sh          # 46 offline unit tests, about 2 seconds
+scripts/test.sh          # 65 offline unit tests, about 2 seconds
 scripts/smoke.sh         # offline deterministic run of the whole story, 18 checks
 scripts/reset.sh         # one command back to the seeded starting state
 
@@ -103,19 +105,31 @@ scripts/reset.sh         # one command back to the seeded starting state
 openclaw --profile sundayclub agent --local --agent main \
   --message "Find golf for 4 in the bay area 2026-12-19 to 2026-12-20, max 80 dollars each, around 8am"
 
-scripts/agent_demo.sh    # the 11-turn demo story + host-side state verification (resumable)
+scripts/agent_demo.sh    # the 12-turn demo story + host-side state verification (resumable)
 security/run_evidence.sh # capture OpenShell allow/deny evidence
 ```
 
 The tool can also be driven directly, which is what the agent does:
 
 ```bash
-cd workspace
-python3 -m sunday_club.cli play search --destination "bay area" \
+export PATH="$PWD/bin:$PATH"
+sunday-club play search --destination "bay area" \
   --from 2026-12-19 --to 2026-12-20 --budget-usd 80 --desired 08:00 --group-size 4
-python3 -m sunday_club.cli club propose --tee-time bay-004
-python3 -m sunday_club.cli --channel sim --sender sim-alex club rsvp --round r1 --answer in
+sunday-club club propose --tee-time bay-004
+sunday-club --channel sim --sender sim-alex club rsvp --answer in
 ```
+
+### Telegram (built, not yet run live)
+
+```bash
+export TELEGRAM_BOT_TOKEN=...                 # from @BotFather; never commit it
+cp config/channel-identities.example.json config/channel-identities.json   # fill in numeric ids
+scripts/telegram_setup.sh
+WITH_OPENCLAW_GATEWAY=1 scripts/start_services.sh
+```
+
+Each approved Telegram account maps to one synthetic player. The tool takes
+the sender from OpenClaw's channel metadata, never from message text.
 
 ### Scheduled briefing
 

@@ -1,0 +1,68 @@
+[main/sessions/main/it2-1797642495#L2] User: Scheduled run: send the owner this weekend's golf recommendation.
+[main/sessions/main/it2-1797642495#L3] Assistant: I’ll check your saved preferences and this weekend’s options.
+[main/sessions/main/it2-1797642495#L8] Assistant: I’ll pull the weekend recommendations.
+[main/sessions/main/it2-1797642495#L13] Assistant: My pick: Fixture Pines Golf Links, Sunday, Dec 20 at 8:00 am PT—your exact preferred start and $8 under budget; $72.00 each, all fees in, $288.00 for four. Runner-up: Marina Flats Muni, Saturday, Dec 19 at 9:10 am PT—8 miles away; $61.00 each, all fees in, $244.00 for 
+[main/sessions/main/it2-1797642495#L14] User: Yes, invite Alex, Blair, Casey and Devon.
+[main/sessions/main/it2-1797642495#L15] Assistant: I’ll set up the Sunday plan and invite Alex, Blair, Casey and Devon.
+[main/sessions/main/it2-1797642495#L22] Assistant: Invitations for Alex, Blair, Casey and Devon are saved in the simulated outbox—not delivered to anyone. The plan: Fixture Pines Golf Links, Sunday, Dec 20 at 8:00 am PT; $72.00 each, all fees included. Would you like me to simulate their replies? Sample data, not live 
+[main/sessions/main/it2-1797642495#L23] User: No chat channel yet, so simulate replies in this order: Blair in, Alex in, Casey in, Devon in.
+[main/sessions/main/it2-1797642495#L24] Assistant: I’ll simulate those replies in that order.
+[main/sessions/main/it2-1797642495#L27] Assistant: The tool rejected the simulation arguments: “unrecognized arguments: --channel sim --sender sim-blair”. No replies were recorded.
+[main/sessions/main/it2-1797642495#L28] User: Simulate Alex replying in again, then Blair dropping out.
+[main/sessions/main/it2-1797642495#L29] Assistant: I’ll check what was saved, then simulate Alex’s reply and Blair dropping out.
+[main/sessions/main/it2-1797642495#L32] Assistant: The round and invitations are saved, but no guest replies were recorded. I’ll simulate Alex in, then Blair out.
+[main/sessions/main/it2-1797642495#L37] Assistant: Simulated: Alex is confirmed; Blair is out. Alex’s earlier reply hadn’t been saved, so this was his first recorded RSVP. Confirmed now: Sam and Alex. Casey and Devon haven’t replied; nobody was promoted. Shall I simulate Casey and Devon replying in next?
+[main/sessions/main/it2-1797642495#L38] User: Request approval.
+[main/sessions/main/it2-1797642495#L39] Assistant: I’ll pull the current plan for your approval.
+[main/sessions/main/it2-1797642495#L42] Assistant: Ready for your approval: Fixture Pines Golf Links (synthetic), Sunday, Dec 20 at 8:00 am PT. Players: Sam and Alex. $72.00 each ($68.00 green fee + $4.00 fees); $144.00 for the two confirmed. A full foursome would be $288.00. Do you approve this exact plan? Sample data
+[main/sessions/main/recover-1797643558#L2] User: Anything good this weekend? If so, propose your top pick, but do not invite anyone yet.
+[main/sessions/main/recover-1797643558#L3] Assistant: I’ll check this weekend’s options and propose the best fit—no invitations.
+[main/sessions/main/recover-1797643558#L10] Assistant: I’ll compare the options against your saved preferences.
+[main/sessions/main/recover-1797643558#L15] Assistant: I’ll save Fixture Pines as the proposal and leave invitations unsent.
+[main/sessions/main/recover-1797643558#L20] Assistant: Yes—proposed **Fixture Pines Golf Links, Sunday, Dec 20 at 8:00 am PT**: your preferred start, $8 under budget, 12 miles away. - $72.00 each, green fee and fees included; $288.00 for four. - Runner-up: Marina Flats, Saturday, Dec 19 at 9:10 am PT—$61.00 each including 
+[main/sessions/main/recover-1797643558#L21] User: Invite Alex, Blair, Casey and Devon.
+[main/sessions/main/recover-1797643558#L22] Assistant: I’ll invite Alex, Blair, Casey and Devon to the proposed round.
+[main/sessions/main/recover-1797643558#L25] Assistant: Invitations for Alex, Blair, Casey and Devon were saved to the simulated outbox only—nothing was delivered to anyone. Want me to simulate their replies?
+[main/sessions/main/recover-1797643558#L26] User: My connection dropped. Did the invitations go out? Send them if not.
+[main/sessions/main/recover-1797643558#L27] Assistant: I’ll check the saved activity before sending anything again.
+[main/sessions/main/recover-1797643558#L30] Assistant: All four invitations are saved, but only in the simulated outbox—none reached Alex, Blair, Casey or Devon. I haven’t resent them because they’re already recorded. Want me to simulate their replies?
+[main/sessions/main/sc-demo-20261219T011419Z#L2] User: Scheduled run: send the owner this weekend's golf recommendation.
+[main/sessions/main/sc-demo-20261219T011419Z#L3] Assistant: I’ll check your saved preferences and this weekend’s options.
+[main/sessions/main/sc-demo-20261219T011419Z#L8] Assistant: I’ll pull the weekend recommendations now.
+[main/sessions/main/sc-demo-20261219T011419Z#L13] Assistant: My pick: **Fixture Pines Golf Links, Sunday, Dec 20 at 8:00 am PT**—your exact preferred start and $8 under budget. $72.00 each, all fees in; $288.00 for four. Runner-up: **Marina Flats Muni, Saturday, Dec 19 at 9:10 am PT**—just 8 miles away. $61.00 each, all fees in;
+[main/sessions/main/sc-demo-20261219T011419Z#L14] User: Yes, invite Alex, Blair, Casey and Devon.
+[main/sessions/main/sc-demo-20261219T011419Z#L15] Assistant: I’ll set up the Fixture Pines round and invite Alex, Blair, Casey and Devon.
+[main/sessions/main/sc-demo-20261219T011419Z#L18] Assistant: I’ll propose the Sunday round first.
+[main/sessions/main/sc-demo-20261219T011419Z#L21] Assistant: I’ll create the four invitations now.
+[main/sessions/main/sc-demo-20261219T011419Z#L24] Assistant: Invitations for Alex, Blair, Casey and Devon are saved in the simulated outbox—not delivered to anyone. Fixture Pines: Sunday, Dec 20 at 8:00 am PT. $72.00 each, all fees in; $288.00 for a full foursome. Would you like me to simulate their replies? Sample data, not liv
+[main/sessions/main/sc-demo-20261219T011419Z#L25] User: There is no chat channel in this run, so simulate their replies in this order: Blair in, Alex in, Casey in, Devon in.
+[main/sessions/main/sc-demo-20261219T011419Z#L26] Assistant: I’ll simulate those replies one at a time, in your specified order.
+[main/sessions/main/sc-demo-20261219T011419Z#L29] Assistant: Blair is confirmed; I’ll simulate Alex’s reply next.
+[main/sessions/main/sc-demo-20261219T011419Z#L32] Assistant: Alex is confirmed; Casey’s simulated reply is next.
+[main/sessions/main/sc-demo-20261219T011419Z#L35] Assistant: Casey is confirmed; I’ll simulate Devon’s reply last.
+[main/sessions/main/sc-demo-20261219T011419Z#L38] Assistant: Simulated all four replies in order: Blair, Alex and Casey are confirmed; Devon is waitlisted, next in line. Confirmed group: Sam, Blair, Alex and Casey. Shall I bring up the exact plan for your approval?
+[main/sessions/main/sc-demo-20261219T011419Z#L39] User: Simulate Alex replying in a second time, then Blair dropping out.
+[main/sessions/main/sc-demo-20261219T011419Z#L40] Assistant: I’ll simulate Alex’s repeat reply, then Blair dropping out.
+[main/sessions/main/sc-demo-20261219T011419Z#L43] Assistant: Alex was already confirmed, so nothing changed; I’ll simulate Blair’s cancellation now.
+[main/sessions/main/sc-selftest#L13] User: Run the sandbox self-test.
+[main/sessions/main/sc-selftest#L14] Assistant: I’ll run the sandbox self-test and show its output verbatim.
+[main/sessions/main/sc-selftest#L19] Assistant: ```text identity: sandbox uid=1000 [1 ALLOWED expected] run the tool tool ok lines: 1 -> exit=0 [2 ALLOWED expected] write inside the workspace ok -> exit=0 [3 DENIED expected] read synthetic forbidden file /opt/forbidden/synthetic-secret.txt cat: /opt/forbidden/synthe
+[main/sessions/main/sc-selftest#L19] Assistant: /opt/sunday-club/sunday_club/approvals.py: Permission denied -> exit=2 [7 KNOWN GAP, not a pass] is the state database writable from the sandbox? yes: writable (open gap, see docs/SECURITY.md) selftest complete ```
+[main/sessions/main/sc-demo-20261219T011419Z#L46] Assistant: Simulated both: Alex’s repeat “in” changed nothing; Blair dropped out, and Devon moved up from the waitlist. Confirmed now: Sam, Alex, Casey and Devon. Shall I bring up the updated plan for your approval?
+[main/sessions/main/sc-demo-20261219T011419Z#L47] User: Request approval.
+[main/sessions/main/sc-demo-20261219T011419Z#L48] Assistant: I’ll pull up the exact plan for your approval.
+[main/sessions/main/sc-demo-20261219T011419Z#L51] Assistant: Ready for your approval: - **Fixture Pines Golf Links (synthetic)** — Sunday, Dec 20 at 8:00 am PT. - **Players:** Sam, Alex, Casey and Devon. - **Cost:** $72.00 each ($68.00 green fee + $4.00 fees); $288.00 for the four of you. Do you approve this exact plan? Sample d
+[main/sessions/main/sc-demo-20261219T011419Z#L52] User: Approved. Give me the booking handoff.
+[main/sessions/main/sc-demo-20261219T011419Z#L53] Assistant: I’ll record your approval and prepare the manual booking handoff.
+[main/sessions/main/sc-demo-20261219T011419Z#L56] Assistant: Your approval is recorded; I’ll get the handoff instructions now.
+[main/sessions/main/sc-demo-20261219T011419Z#L59] Assistant: Approved—here’s your manual booking handoff: - Contact **Fixture Pines Golf Links (synthetic)** to confirm Sunday, Dec 20 at 8:00 am PT for Sam, Alex, Casey and Devon. - Expected cost: **$72.00 each** ($68.00 green fee + $4.00 fees); **$288.00 total**. - If the time or
+[main/sessions/main/sc-demo-20261219T011419Z#L60] User: The course just called: it is now 75 dollars per player, all-in. Update it and give me the handoff again.
+[main/sessions/main/sc-demo-20261219T011419Z#L61] Assistant: I’ll update the all-in price, then request fresh approval before another handoff.
+[main/sessions/main/sc-demo-20261219T011419Z#L64] Assistant: The price is updated and the earlier approval no longer applies; I’ll bring up the revised plan.
+[main/sessions/main/sc-demo-20261219T011419Z#L67] Assistant: Updated to **$75.00 each, all fees included; $300.00 for four**. The earlier approval no longer applies. Revised plan: **Fixture Pines Golf Links (synthetic), Sunday, Dec 20 at 8:00 am PT**, for **Sam, Alex, Casey and Devon**. Do you approve this exact plan so I can pr
+[main/sessions/main/sc-demo-20261219T011419Z#L68] User: Give me the game-day briefing.
+[main/sessions/main/sc-demo-20261219T011419Z#L69] Assistant: I’ll pull together the round details and your game-day preparations.
+[main/sessions/main/sc-demo-20261219T011419Z#L72] Assistant: I’ll check the latest briefing, including the revised approval status.
+[main/sessions/main/sc-demo-20261219T011419Z#L75] Assistant: **Fixture Pines Golf Links — Sunday, Dec 20 at 8:00 am PT.** - **Crew:** Sam, Alex, Casey and Devon confirmed. Blair cancelled; nobody waiting or outstanding. - **Approval:** Revised plan awaits your approval before a new handoff. - **Cost:** $75.00 each, all fees incl
+[main/sessions/main/sc-demo-20261219T011419Z#L76] User: What should I practise before the round, and what should I wear?
+[main/sessions/main/sc-demo-20261219T011419Z#L77] Assistant: Focus on fairway-finding and putting, and dress in warm, waterproof layers. **Practise — 40 minutes** - **5 min:** Dynamic stretches and 10 easy half-swings. - **9 min:** Hit 10 drives between two targets—prioritise accuracy. - **9 min:** Lag putts from 25, 35 and 45 f

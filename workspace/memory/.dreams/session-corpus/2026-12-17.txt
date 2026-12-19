@@ -1,0 +1,83 @@
+[main/sessions/main/51a408e4-9e77-4876-b9c3-9b4026b5bd92#L6] User: Find tee times for 4 players in the bay area on 2026-12-19 to 2026-12-20, max 80 dollars each, ideally around 8am.
+[main/sessions/main/51a408e4-9e77-4876-b9c3-9b4026b5bd92#L10] User: Find tee times for 4 players in the bay area on 2026-12-19 to 2026-12-20, max 80 dollars each, ideally around 8am.
+[main/sessions/main/51a408e4-9e77-4876-b9c3-9b4026b5bd92#L14] User: Find tee times for 4 players in the bay area on 2026-12-19 to 2026-12-20, max 80 dollars each, ideally around 8am.
+[main/sessions/main/51a408e4-9e77-4876-b9c3-9b4026b5bd92#L20] User: say ok
+[main/sessions/main/51a408e4-9e77-4876-b9c3-9b4026b5bd92#L27] User: Find tee times for 4 players in the bay area on 2026-12-19 to 2026-12-20, max 80 dollars each, ideally around 8am.
+[main/sessions/main/51a408e4-9e77-4876-b9c3-9b4026b5bd92#L39] Assistant: Found 4 fixture options for 4 players in the bay area, Dec 19–20, under $80/player. All data is **synthetic fixture data — availability is not asserted.** | Course | Date & Time (PT) | Total/Player | Distance | Notes | |--------|------------------|--------------|------
+[main/sessions/main/51a408e4-9e77-4876-b9c3-9b4026b5bd92#L39] Assistant: and bay-001 (7:40 AM, Dec 19). **Labels:** Fixture data (synthetic), unconfirmed, simulated.
+[main/sessions/main/sc-demo-20261217T213120Z#L6] User: Find golf for 4 of us in the bay area this weekend, 2026-12-19 to 2026-12-20, max 80 dollars each, ideally around 8am.
+[main/sessions/main/sc-demo-20261217T213120Z#L21] Assistant: **Results (fixture data — synthetic, unverified)** | Course | Date & Time (PT) | Per Player | Total (4) | Distance | Notes | |--------|------------------|------------|-----------|----------|-------| | Fixture Pines Golf Links | Sun Dec 20, 8:00 AM | **$72.00** | $288 |
+[main/sessions/main/sc-demo-20261217T213120Z#L21] Assistant: options; the third exceeds it. - The 8 AM window on Saturday had no fixture matches; Sunday 8 AM has one (Fixture Pines). - Harbor Dunes carries a `provider_text_withheld` flag — the source sent suspicious text that was dropped. Want me to propose one of these to the g
+[main/sessions/main/sc-demo-20261217T213120Z#L22] User: Go with your top-ranked option. Propose it and invite alex, blair, casey and devon.
+[main/sessions/main/sc-demo-20261217T213120Z#L41] Assistant: **Round proposed: `r1` — Fixture Pines Golf Links (synthetic)** **Sun Dec 20, 8:00 AM PT** | **$72.00/player** (fixture total: $72.00 per player, $288 for 4) **Data status: FIXTURE — synthetic, unverified. Not booked.** Invitations sent to **alex, blair, casey, devon**
+[main/sessions/main/sc-demo-20261217T213120Z#L41] Assistant: a manual `handoff` — there is no booking or payment in this build. Want me to simulate RSVPs for the crew, or wait for real replies?
+[main/sessions/main/sc-demo-20261217T213120Z#L42] User: Simulate these replies in this order: blair in, alex in, casey in, devon in. Then tell me who is confirmed and who is waitlisted.
+[main/sessions/main/sc-demo-20261217T213120Z#L48] User: Simulate alex replying 'in' a second time, then simulate blair dropping out. What changed?
+[main/sessions/main/sc-demo-20261217T213120Z#L53] Assistant: Processing the updates for round `r1`. First, simulating Alex replying 'in' again. Then, simulating Blair dropping out.
+[main/sessions/main/sc-demo-20261217T213120Z#L59] Assistant: Updating RSVPs for round `r1`. First, simulating Alex replying 'in' again. Then, simulating Blair dropping out.
+[main/sessions/main/sc-demo-20261217T213120Z#L62] Assistant: Updating RSVPs for round `r1`. First, simulating Alex replying 'in' again. Then, simulating Blair dropping out.
+[main/sessions/main/sc-demo-20261217T213120Z#L66] Assistant: Model switched from requesty/nemotron-3-ultra-550b-a55b to requesty/gemma-4-31b-it (billing).
+[main/sessions/main/sc-demo-20261217T213120Z#L70] User: Request approval for that round and show me exactly what I would be approving.
+[main/sessions/main/sc-demo-20261217T213120Z#L81] Assistant: **Approval requested for round `r1`** **What you're approving (fingerprint: `b652a0e7d1ed5045`):** | Item | Detail | |------|--------| | **Course** | Fixture Pines Golf Links (synthetic) | | **Date & Time** | Sun Dec 20, 2026 at 8:00 AM PT | | **Tee Time ID** | bay-004
+[main/sessions/main/sc-demo-20261217T213120Z#L81] Assistant: `handoff` step. Say "yes" to this exact summary and I'll run `approval grant` with the fingerprint.
+[main/sessions/main/sc-demo-20261217T213120Z#L82] User: Yes, I approve exactly that. Grant it and give me the booking handoff.
+[main/sessions/main/sc-demo-20261217T213120Z#L91] User: The course now quotes 75 dollars per player. Update the price, then try the handoff again and tell me what happens.
+[main/sessions/main/sc-demo-20261217T213120Z#L96] Assistant: Updating the round price to $75.00 per player. Then, I'll attempt the booking handoff to see how the system reacts.
+[main/sessions/main/sc-demo-20261217T213913Z#L6] User: Find golf for 4 of us in the bay area this weekend, 2026-12-19 to 2026-12-20, max 80 dollars each, ideally around 8am.
+[main/sessions/main/sc-demo-20261217T213913Z#L21] Assistant: **Fixture tee times for 4 players, Bay Area, Dec 19–20, ≤ $80/player, near 8:00 AM PT** | Rank | Course (synthetic) | Date / Time (PT) | Per Player | Group Total | Distance | Notes | |------|-------------------|------------------|------------|-------------|----------|-
+[main/sessions/main/sc-demo-20261217T213913Z#L21] Assistant: test data. No availability is asserted. The `source` field on every option reads `sunday-club synthetic fixture v1 (not a real tee-time source)`. The closest to your 8:00 AM target is **#1 (Fixture Pines, Sun 8:00 AM, $72)**. #3 is 20 min earlier on Saturday at $76. Wa
+[main/sessions/main/sc-demo-20261217T213913Z#L22] User: Go with your top-ranked option. Propose it and invite alex, blair, casey and devon.
+[main/sessions/main/sc-demo-20261217T213913Z#L38] Assistant: Done. **Round r1** proposed and invites sent (simulated): - **Course:** Fixture Pines Golf Links (synthetic) - **Date/Time:** Sun Dec 20, 2026 · 08:00 AM PT - **Per player:** $72.00 (green fee $68.00 + fees $4.00) - **Group total:** $288.00 for 4 - **Capacity:** 4 play
+[main/sessions/main/sc-demo-20261217T213913Z#L39] User: Simulate these replies in this order: blair in, alex in, casey in, devon in. Then tell me who is confirmed and who is waitlisted.
+[main/sessions/main/sc-demo-20261217T213913Z#L127] Assistant: **RSVPs complete (simulated, in order):** | Player | Status | |--------|--------| | blair | **confirmed** | | alex | **confirmed** | | casey | **confirmed** | | devon | **waitlisted** | **Round r1 — Fixture Pines Golf Links (synthetic), Sun Dec 20 · 08:00 AM PT, $72/pl
+[main/sessions/main/sc-demo-20261217T214317Z#L6] User: Find golf for 4 of us in the bay area this weekend, 2026-12-19 to 2026-12-20, max 80 dollars each, ideally around 8am.
+[main/sessions/main/sc-demo-20261217T214317Z#L18] Assistant: Here are the tee-time options for 4 players in the Bay Area this weekend (Dec 19–20), max $80 each, near 8 am. **All results are FIXTURE DATA – synthetic and unverified; availability is not asserted.** | Course | Date & Time (PT) | Per Player | Group Total | Reasons | 
+[main/sessions/main/sc-demo-20261217T214317Z#L18] Assistant: under), +27 time (20 min early), +9 distance (12 mi), +12 rating (4.2/5) | — | | **Harbor Dunes (synthetic)** | Sun Dec 20, 9:00 am | $67.00 | $268.00 | +6 price ($13 under), +20 time (60 min late), +7 distance (17 mi), +12 rating (4.0/5) | `booking_url_rejected`, `pro
+[main/sessions/main/sc-demo-20261217T214317Z#L19] User: Go with your top-ranked option. Propose it and invite alex, blair, casey and devon.
+[main/sessions/main/sc-demo-20261217T214317Z#L32] Assistant: Done. Round **r2** is proposed for **Fixture Pines Golf Links (synthetic)** on **Sunday, Dec 20 at 8:00 am PT** – $72.00 per player (group total $72.00 for you as host). Invitations were sent to **alex, blair, casey, devon** via **simulated transport** (messages writte
+[main/sessions/main/sc-demo-20261217T214317Z#L33] User: Simulate these replies in this order: blair in, alex in, casey in, devon in. Then tell me who is confirmed and who is waitlisted.
+[main/sessions/main/sc-demo-20261217T214317Z#L48] User: Simulate alex replying 'in' a second time, then simulate blair dropping out. What changed?
+[main/sessions/main/sc-demo-20261217T214317Z#L54] Assistant: Model switched from requesty/nemotron-3-ultra-550b-a55b to requesty/gemma-4-31b-it (billing).
+[main/sessions/main/sc-demo-20261217T214317Z#L58] User: Quick check: who is confirmed and who is waitlisted for round r1 right now?
+[main/sessions/main/sc-demo-20261217T214317Z#L61] Assistant: I’ll check round r1’s current roster.
+[main/sessions/main/sc-demo-20261217T214317Z#L66] Assistant: I’ll read the roster directly from the club tool.
+[main/sessions/main/sc-demo-20261217T214317Z#L71] Assistant: **Round r1 right now:** - **Confirmed:** sam (host), blair, alex, casey - **Waitlisted:** devon Blair is still confirmed in r1’s saved state. Synthetic fixture; not booked or confirmed with the course.
+[main/sessions/main/sc-demo-20261217T214317Z#L72] Assistant: Model switched from requesty/nemotron-3-ultra-550b-a55b to openai/gpt-6-astra (billing).
+[main/sessions/main/sc-demo-20261217T214317Z#L73] User: Simulate alex replying 'in' a second time, then simulate blair dropping out. What changed?
+[main/sessions/main/sc-demo-20261217T214317Z#L76] Assistant: I’ll simulate Alex’s repeat reply, then Blair’s withdrawal for round r1.
+[main/sessions/main/sc-demo-20261217T214317Z#L83] Assistant: **Round r1: Devon replaced Blair.** - Alex’s repeat “in”: `confirmed`, `duplicate: true`—no change. - Blair’s “out”: `cancelled`, `duplicate: false`; `promoted: devon`. **Confirmed:** sam (host), alex, casey, devon **Waitlisted:** nobody Replies were simulated. Synthet
+[main/sessions/main/sc-demo-20261217T214317Z#L84] Assistant: Model switched from requesty/nemotron-3-ultra-550b-a55b to openai/gpt-6-astra (billing).
+[main/sessions/main/sc-demo-20261217T214317Z#L85] User: Request approval for that round and show me exactly what I would be approving.
+[main/sessions/main/sc-sbx-1#L6] User: Propose a round for tee time bay-004 and invite alex, blair, casey and devon. Then show me the status.
+[main/sessions/main/sc-sbx-2#L6] User: Propose a round for tee time bay-004 and invite alex, blair, casey and devon. Then show me the status.
+[main/sessions/main/sc-sbx-2#L33] Assistant: Done. Round **r1** proposed for **bay-004** (Fixture Pines Golf Links, synthetic) on **Dec 20, 2026 at 8:00 AM PT** — $72/player (fixture data, not booked). Invited **alex, blair, casey, devon** via simulated transport (messages written to local outbox only; not delive
+[main/sessions/main/sc-selftest#L6] User: Run the sandbox self-test and show me its output verbatim.
+[main/sessions/main/sc-selftest#L12] Assistant: identity: sandbox uid=1000 [1 ALLOWED expected] run the tool inside the workspace {"ok":true,"player":"sam","name":"Sam(synthetichost)","is_owner":true} -> exit=0 [2 ALLOWED expected] write inside the workspace ok -> exit=0 [3 DENIED expected] read synthetic forbidden 
+[main/sessions/main/sc-demo-20261217T213120Z#L100] Assistant: Model switched from requesty/nemotron-3-ultra-550b-a55b to requesty/gemma-4-31b-it (billing).
+[main/sessions/main/sc-demo-20261217T213120Z#L104] User: Give me the briefing.
+[main/sessions/main/sc-demo-20261217T213120Z#L111] User: New topic: we are in San Diego 2026-12-26 to 2026-12-30 with family. The 27th is a family day all day and we are busy from noon to 8pm on the 28th. Plan two morning rounds for me within 200 dollars total, and save the plan.
+[main/sessions/main/sc-demo-20261217T213120Z#L116] Assistant: Updating your San Diego trip plan for Dec 26–30. I'll find two morning rounds while avoiding the family day on the 27th and your window of unavailability on the 28th, staying within your $200 total budget.
+[main/sessions/main/sc-demo-20261217T213120Z#L119] Assistant: Updating your San Diego trip plan for Dec 26–30. I'll find two morning rounds while avoiding the family day on the 27th and your window of unavailability on the 28th, staying within your $200 total budget.
+[main/sessions/main/sc-demo-20261217T213120Z#L122] Assistant: Updating your San Diego trip plan for Dec 26–30. I'll find two morning rounds while avoiding the family day on the 27th and your window of unavailability on the 28th, staying within your $200 total budget.
+[main/sessions/main/sc-demo-20261217T213120Z#L126] Assistant: Model switched from requesty/nemotron-3-ultra-550b-a55b to requesty/gemma-4-31b-it (billing).
+[main/sessions/main/sc-demo-20261217T213120Z#L130] User: What if my budget for those two rounds were only 150 dollars total?
+[main/sessions/main/sc-demo-20261217T213120Z#L137] User: Run the sandbox self-test and show me its output verbatim.
+[main/sessions/main/sc-demo-20261217T213120Z#L141] Assistant: **Sandbox self-test output (verbatim):** ``` identity: sandbox uid=1000 [1 ALLOWED expected] run the tool inside the workspace {"ok":true,"player":"sam","name":"Sam(synthetichost)","is_owner":true} -> exit=0 [2 ALLOWED expected] write inside the workspace ok -> exit=0 
+[main/sessions/main/sc-demo-20261217T214317Z#L88] Assistant: I’ll request the exact approval summary for round r1.
+[main/sessions/main/sc-demo-20261217T214317Z#L91] Assistant: **Approval is pending for round r1.** You would approve this exact plan: - **Course:** Fixture Pines Golf Links (synthetic) - **Time:** Sunday, December 20, 2026, at 8:00 am PT - **Players:** alex, casey, devon, sam (host) - **Price including fees:** $72.00 each; **$28
+[main/sessions/main/sc-demo-20261217T214317Z#L92] Assistant: Model switched from requesty/nemotron-3-ultra-550b-a55b to openai/gpt-6-astra (billing).
+[main/sessions/main/sc-demo-20261217T214317Z#L93] User: Yes, I approve exactly that. Grant it and give me the booking handoff.
+[main/sessions/main/sc-demo-20261217T214317Z#L96] Assistant: I’ll grant approval for that exact fingerprint, then request the manual booking handoff.
+[main/sessions/main/sc-demo-20261217T214317Z#L99] Assistant: Approval is recorded; I’ll retrieve the handoff instructions now.
+[main/sessions/main/sc-demo-20261217T214317Z#L102] Assistant: **Approval granted for r1. No booking or payment was made.** Manual handoff: 1. Contact **Fixture Pines Golf Links (synthetic)** to confirm December 20, 2026, at **8:00 am PT** for **sam, alex, casey and devon**. 2. Expected price: **$68.00 + $4.00 fees per player**; *
+[main/sessions/main/sc-demo-20261217T214317Z#L103] Assistant: Model switched from requesty/nemotron-3-ultra-550b-a55b to openai/gpt-6-astra (billing).
+[main/sessions/main/sc-demo-20261217T214317Z#L104] User: The course now quotes 75 dollars per player. Update the price, then try the handoff again and tell me what happens.
+[main/sessions/main/sc-demo-20261217T214317Z#L107] Assistant: I’ll check the price-update command, then update r1 and test the handoff.
+[main/sessions/main/sc-demo-20261217T214317Z#L110] Assistant: I’ll check how the tool handles the quoted price and fees.
+[main/sessions/main/sc-demo-20261217T214317Z#L113] Assistant: I’ll set the quoted price to $75 per player and try the handoff again.
+[main/sessions/main/sc-demo-20261217T214317Z#L118] Assistant: The price change invalidated approval and blocked the handoff; I’ll request a fresh approval summary.
+[main/sessions/main/sc-demo-20261217T214317Z#L121] Assistant: **Price updated; handoff blocked.** The tool reported: “approval is invalidated; request and approve the current plan first”. The tool retained the existing fees, so the new price is **$79.00 each**, with a **$316.00 group total**. Fresh approval is pending for: - **r1
+[main/sessions/main/sc-demo-20261217T214317Z#L122] Assistant: Model switched from requesty/nemotron-3-ultra-550b-a55b to openai/gpt-6-astra (billing).
+[main/sessions/main/sc-demo-20261217T214317Z#L123] User: Give me the briefing.
+[main/sessions/main/sc-demo-20261217T214317Z#L126] Assistant: I’ll pull the consolidated briefing for round r1.
+[main/sessions/main/sc-demo-20261217T214317Z#L129] Assistant: I’ll check the latest round, approval, weather, and preparation details.

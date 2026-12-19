@@ -6,7 +6,7 @@
         v
  +---------------------------- host ------------------------------+
  |  OpenClaw Gateway / agent runtime  (profile: sundayclub)        |
- |    - model: Requesty (free-tier Nemotron 3 Ultra, Gemma fallback)|
+ |    - model: ChatGPT sign-in (primary), Requesty paid fallback     |
  |    - workspace/AGENTS.md, SOUL.md, USER.md, skills/*/SKILL.md    |
  |    - session context, scheduler (automations)                   |
  |    - tool policy: exec/read/ls only, elevated exec disabled     |
@@ -17,12 +17,13 @@
  +--------|--------------------------------------------------------+
           v
  +------------------- OpenShell sandbox (Docker) -------------------+
- |  image sunday-club-sandbox:0.1, uid 1000, Landlock hard          |
+ |  image sunday-club-sandbox:0.2, uid 1000, Landlock hard          |
  |  /sandbox/workspace  rw   (the mirrored agent workspace)         |
+ |  /opt/sunday-club    ro   (tool code + fixtures, root-owned)     |
  |  /usr /bin /lib /etc ro   everything else: denied                |
  |  network: no rules, every outbound connection denied             |
  |                                                                  |
- |  python3 -m sunday_club.cli <command>  --> one JSON object       |
+ |  sunday-club <command>                --> one JSON object       |
  |     providers/ (fixture)  ranking  rsvp  approvals  trip         |
  |     train  style  brief   db (SQLite: data/sunday_club.db)       |
  +------------------------------------------------------------------+
@@ -46,7 +47,7 @@ the tool rejects those.
 
 ## The tool
 
-`workspace/sunday_club` is stdlib-only Python (3.11+). The CLI prints exactly
+`sunday_club/` (baked read-only into the sandbox image at `/opt/sunday-club`) is stdlib-only Python (3.11+). The CLI prints exactly
 one JSON object per call: `{"ok": true, ...}` or
 `{"ok": false, "error": {"code", "message"}}` with exit status 2.
 
@@ -83,18 +84,43 @@ Two recurring automations are defined with OpenClaw's scheduler
 (`openclaw automations`): a Thursday 18:00 PT briefing and a Wednesday 09:00 PT
 deal discovery, both `--session isolated`. No chat channel is configured in
 this build, so delivery is off and results are read from the run history. A
-one-shot briefing job was allowed to fire on its own schedule to verify a real
-scheduled invocation; the recurring jobs themselves have not reached their
-first scheduled time.
+one-shot briefing job fired on its own schedule on Dec 17, and the weekly
+briefing fired on its real cron time (Thursday 6:00 pm PT) on Dec 18 with
+status `ok` (`demo/evidence/weekly-brief-scheduled-run.json`). The weekly
+deal-discovery job has not reached its first scheduled time. Delivery is "not
+requested" until a chat channel is connected, so these runs reach no one yet.
 
-## Messaging channel
+## Messaging channel and identity
 
-The demo uses OpenClaw's local interface (`openclaw agent`). Telegram was not
-configured (no bot credentials), so invitations use the `simulated` transport
-and say so. `club invite --transport agent_channel` returns message payloads
-for the agent to deliver through a real channel, restricted to approved
-recipients; that path is implemented but was not exercised against a real
-channel.
+Without a channel, the demo uses OpenClaw's local interface: the operator is
+the owner, invitations use the `simulated` transport, and guests are `sim`
+identities. All of that is labelled.
+
+Telegram is built on OpenClaw's own channel (`scripts/telegram_setup.sh`):
+one allow-listed group, an allow-list of numeric account ids, and an
+operator-side map from each id to one player. On a channel message OpenClaw
+puts the sender id in `OPENCLAW_CHANNEL_CONTEXT` for the tool process; the
+tool resolves the actor from that and refuses identity arguments. Invitations
+then use `agent_channel`: the agent posts one invitation in the group. This
+path is unit-tested and attack-tested with a stand-in context; it has not yet
+run against a live bot.
+
+## Shared context
+
+Every command that takes `--round` defaults to the upcoming round
+(`rsvp.current_round_id`). TRAIN, STYLE and BRIEF therefore describe the same
+round with no arguments, and accept `--course`/`--date` to override. The
+tool's clock can be pinned by the operator (`reset --demo-now`) so the dated
+fixtures stay in the future; results then carry a `clock` label.
+
+## Interrupted turns
+
+OpenClaw fails over to the fallback model only when a turn's first model call
+fails. If a later call fails, the turn ends and tool calls already made stay
+committed. Writes are idempotent (RSVP, invite, propose), and
+`sunday-club activity` lists what is saved; the agent is told to run it after
+an interruption. Tested by killing the agent process after a committed
+invite: the next turn reported the four saved invitations and sent none again.
 
 ## Running without systemd
 

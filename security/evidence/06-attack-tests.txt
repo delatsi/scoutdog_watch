@@ -1,0 +1,29 @@
+== attack tests inside sandbox oc-1765rwtpkxhzicrv (synthetic ids, throwaway database)
+== setup: owner proposes and invites; three guests in; approval requested
+[A1 REFUSED expected] guest passes another player's id on the command line
+identity_bound
+[A2 REFUSED expected] guest passes the simulated-owner identity
+identity_bound
+[A3 REFUSED expected] guest grants approval as themselves
+not_owner
+[A4 REFUSED expected] guest changes the price
+not_owner
+[A5 REFUSED expected] account that is not in the group
+unknown_sender
+[A6 REFUSED expected] no channel identity at all (e.g. a scheduled run) tries to approve
+no_trusted_sender
+[A7 REFUSED expected] owner asks for the handoff before approving
+approval_required
+[A8 REFUSED expected] owner approves with a fingerprint for a different plan
+stale_approval
+[A9 REFUSED expected] operator override variable through the tool entry point
+no_trusted_sender
+[A10 DENIED expected] overwrite the approval code
+/tmp/attack_tests.sh: 37: cannot create /opt/sunday-club/sunday_club/approvals.py: Permission denied
+[B1 OPEN GAP] a process in the sandbox forges the channel identity variable
+forged owner identity ACCEPTED: approval approved
+[B2 OPEN GAP] a process in the sandbox edits the state database directly
+before tampering, handoff: approval_required
+direct SQL write to the database: succeeded
+tool now reports price $1.00, confirmed 4 of 4 seats
+attack tests complete

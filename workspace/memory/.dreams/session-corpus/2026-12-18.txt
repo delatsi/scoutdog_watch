@@ -1,0 +1,17 @@
+[main/sessions/main/review-1797637181#L6] User: I have 40 minutes at the range before Sunday at Fixture Pines. Build me a practice plan.
+[main/sessions/main/review-1797637181#L16] User: What should I wear for a round at Fixture Pines on 2026-12-20?
+[main/sessions/main/review2-1797637277#L6] User: I have 40 minutes at the range before Sunday at Fixture Pines. Build me a practice plan.
+[main/sessions/main/review3-1797637314#L2] User: I have 40 minutes at the range before Sunday at Fixture Pines. Build me a practice plan.
+[main/sessions/main/review3-1797637314#L3] Assistant: I’ll check your golfer profile and the practice-plan tool for Fixture Pines.
+[main/sessions/main/review3-1797637314#L8] Assistant: I’ll generate the 40-minute plan using your profile and the latest proposed course.
+[main/sessions/main/review3-1797637314#L13] Assistant: ### Your 40-minute practice plan | Minutes | Drill | Why | |---|---|---| | 5 | Dynamic stretches, then 10 easy half swings | Injury prevention | | 12 | Putting gate drill from 4 ft, then a 3–6–9 ft ladder | Start line and short putts; a self-reported focus area | | 12 
+[main/sessions/main/review3-1797637314#L14] User: What should I wear for a round at Fixture Pines on 2026-12-20?
+[main/sessions/main/review3-1797637314#L15] Assistant: I’ll check your wardrobe and the outfit tool for that date.
+[main/sessions/main/review3-1797637314#L18] Assistant: I’ll generate an outfit and packing list from your inventory for Fixture Pines on December 20.
+[main/sessions/main/review3-1797637314#L21] Assistant: For **Fixture Pines on December 20**, wear: - Navy performance polo - Charcoal stretch trousers - White waterproof spikeless shoes - Navy cap - Carry your quarter-zip pullover **Pack:** the pullover, golf glove, sunscreen, water bottle and ball marker. “No weather data
+[main/sessions/main/try-1797561770#L6] User: Find golf for 4 in the bay area 2026-12-19 to 2026-12-20, max 80 dollars each, around 8am
+[main/sessions/main/try-1797561770#L15] Assistant: I’ll check the fixture tee-time options for four around 8am PT within $80 each.
+[main/sessions/main/try-1797561770#L20] Assistant: I’ll run the search for December 19–20.
+[main/sessions/main/try-1797561770#L25] Assistant: **Top match: Fixture Pines, December 20 at 8:00am PT — $72.00 each, $288.00 for four.** **FIXTURE DATA: synthetic tee times. Availability is not asserted.** These are unverified sample options, not real availability. Tool-ranked results—all 18 holes, with known fees in
+[main/sessions/main/try-1797561770#L25] Assistant: rating 3.7/5. 3. **Pines, Dec 19:** $4.00 under budget; 20 minutes from desired time; 12.0 miles; fixture rating 4.2/5. 4. **Harbor:** $13.00 under budget; 60 minutes from desired time; 17.0 miles; fixture rating 4.0/5. Flags: `booking_url_rejected`, `provider_text_wit
+[main/sessions/main/try-1797561770#L26] Assistant: Model switched from requesty/nemotron-3-ultra-550b-a55b to openai/gpt-6-astra (billing).

@@ -76,7 +76,8 @@ scripts/setup.sh && scripts/test.sh && scripts/smoke.sh && scripts/agent_demo.sh
 
 - Fixture provider only; a live source needs an authorized API and a narrow
   egress rule.
-- No real messaging channel was wired up; invitations are simulated.
+- Telegram is built and unit-tested but not yet run against a live bot; in the recorded local run, invitations and guest replies are simulated.
+- The agent can still write the state database from inside the sandbox; see docs/SECURITY.md (B1, B2).
 - No bookings or payments, by design.
 - Free-tier model: slower and occasionally loose with phrasing; the tool
   output is authoritative. `[note anything else from BUILD_STATUS.md]`
