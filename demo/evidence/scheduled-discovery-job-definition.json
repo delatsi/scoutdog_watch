@@ -1,0 +1,42 @@
+{
+  "id": "0dd6ec4c-ffcd-402d-bbe5-e5f8d36664e4",
+  "agentId": "main",
+  "name": "sunday-club-discovery-scheduled-proof",
+  "enabled": true,
+  "deleteAfterRun": false,
+  "createdAtMs": 1797663176167,
+  "schedule": {
+    "kind": "at",
+    "at": "2026-12-19T06:56:55.065Z"
+  },
+  "sessionTarget": "isolated",
+  "wakeMode": "now",
+  "payload": {
+    "kind": "agentTurn",
+    "message": "Scheduled run: send the owner this weekend's golf recommendation.",
+    "toolsAllow": [
+      "*"
+    ]
+  },
+  "delivery": {
+    "mode": "announce",
+    "channel": "telegram",
+    "to": "<owner telegram id>"
+  },
+  "scheduledToolPolicy": {
+    "version": 1,
+    "mode": "trusted"
+  },
+  "ownerProfileId": "gateway-owner",
+  "state": {
+    "nextRunAtMs": 1797663415065
+  },
+  "updatedAtMs": 1797663176167,
+  "configRevision": "sha256:iOthhD7j_U4OjXWcZWmlu3lzXUYED7c7ffc3b2tThok",
+  "reauthorizationRequired": false,
+  "nextRunAtMs": 1797663415065,
+  "deliveryPreview": {
+    "label": "announce -> telegram:<owner telegram id>",
+    "detail": "commits to the destination conversation; sends one external notification"
+  }
+}

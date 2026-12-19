@@ -1,0 +1,59 @@
+{
+  "entries": [
+    {
+      "ts": 1797663439740,
+      "jobId": "0dd6ec4c-ffcd-402d-bbe5-e5f8d36664e4",
+      "action": "finished",
+      "status": "ok",
+      "completionStatus": "succeeded",
+      "summary": "My pick: Fixture Pines Golf Links, Sunday, Dec 20 at 8:00 am PT—your exact preferred start, $8 under budget. $72.00 each, all fees in; $288.00 for four.\n\nRunner-up: Marina Flats Muni, Saturday, Dec 19 at 9:10 am PT—8 miles away, $19 under budget. $61.00 each, all fees in; $244.00 for four.\n\nOther listings fell outside your time, budget, pricing or group-size requirements.\n\nWant me to invite the crew for Fixture Pines on Sunday?\n\nSample data, not live availability. Nothing is booked.",
+      "runId": "cron:0dd6ec4c-ffcd-402d-bbe5-e5f8d36664e4:1797663415083:cron-slot-v1.WyIvcm9vdC8ub3BlbmNsYXctc3VuZGF5Y2x1Yi9jcm9uL2pvYnMuanNvbiIsIjBkZDZlYzRjLWZmY2QtNDAyZC1iYmU1LWU1ZjhkMzY2NjRlNCIsMTc5NzY2MzQxNTA2NV0",
+      "runAtMs": 1797663415083,
+      "durationMs": 24657,
+      "model": "gpt-6-astra",
+      "provider": "openai",
+      "usage": {
+        "input_tokens": 7029,
+        "output_tokens": 229,
+        "total_tokens": 28034,
+        "cache_read_tokens": 20776
+      },
+      "delivered": true,
+      "deliveryStatus": "delivered",
+      "delivery": {
+        "intended": {
+          "channel": "telegram",
+          "to": "<owner telegram id>",
+          "source": "explicit"
+        },
+        "resolved": {
+          "ok": true,
+          "channel": "telegram",
+          "to": "<owner telegram id>",
+          "accountId": "default",
+          "source": "explicit"
+        },
+        "receipts": [
+          {
+            "channel": "telegram",
+            "to": "<owner telegram id>",
+            "accountId": "default",
+            "messageId": "13"
+          }
+        ],
+        "fallbackUsed": true,
+        "delivered": true
+      },
+      "sessionId": "3da33200-0b70-453f-92be-53a96c2c95f3",
+      "sessionKey": "agent:main:cron:0dd6ec4c-ffcd-402d-bbe5-e5f8d36664e4:run:3da33200-0b70-453f-92be-53a96c2c95f3",
+      "jobName": "sunday-club-discovery-scheduled-proof",
+      "tsIso": "2026-12-19T06:57:19.740+00:00",
+      "runAtIso": "2026-12-19T06:56:55.083+00:00"
+    }
+  ],
+  "total": 1,
+  "offset": 0,
+  "limit": 50,
+  "hasMore": false,
+  "nextOffset": null
+}
