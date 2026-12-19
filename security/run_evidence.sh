@@ -25,7 +25,7 @@ openshell sandbox exec "$SB" --workdir /sandbox/workspace -- sunday-club-selftes
   | strip >> "$OUT/03-selftest-direct.txt"
 
 echo "== via OpenClaw agent turn (tool execution routed to the OpenShell sandbox)" > "$OUT/04-selftest-agent.txt"
-$OC agent --local --agent main --session-id sc-selftest \
+$OC agent ${LOCAL:+--local} --agent main --session-id sc-selftest \
   --message "Run the sandbox self-test." 2>&1 \
   | strip >> "$OUT/04-selftest-agent.txt"
 

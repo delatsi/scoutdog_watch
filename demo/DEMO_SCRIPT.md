@@ -17,7 +17,7 @@ scripts/reset.sh                                    # B: seeded state, demo cloc
 # A instead of the line above: scripts/telegram_setup.sh
 openshell status                                    # Connected
 openclaw --profile sundayclub sandbox explain | head -8     # backend: openshell
-ask() { openclaw --profile sundayclub agent --local --agent main --session-id demo --message "$1"; }
+ask() { openclaw --profile sundayclub agent --agent main --session-id demo --message "$1"; }
 ```
 
 1080p, font zoomed, notifications off, no credentials on screen. Turns take
