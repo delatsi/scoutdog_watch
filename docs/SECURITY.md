@@ -141,3 +141,40 @@ not treated as a security boundary.
   network rule (one host, one binary); none exists yet.
 - **Not tested:** resource exhaustion inside the sandbox, kernel escapes,
   multi-tenant isolation between agents.
+
+## Private beta admission (added after iteration 2)
+
+Who may talk to the bot is decided in two operator-side places, neither of them a prompt:
+
+1. **Gateway hook, before any model call.** `plugins/sunday-club-identity` registers
+   OpenClaw's `before_dispatch` hook. For every inbound chat message it looks the
+   sender's numeric id up in `config/channel-identities.json` (git-ignored, outside
+   the workspace and sandbox). Unlisted senders get the fixed private-beta notice
+   (at most once per ten minutes per account) and the message is marked handled, so
+   no model inference and no tool call happens. If the allowlist file is missing or
+   unreadable, every chat sender is refused.
+2. **Tool, for roles.** The host keeps every command. A listed guest may only run
+   `whoami`, `club rsvp` and `club status`; everything else returns `guest_rsvp_only`
+   and is audited as `auth.guest_refused`.
+
+Denied attempts are appended to `~/.sunday-club/access.jsonl` with a timestamp,
+channel, chat type, reason and a salted keyed hash of the sender. No message text,
+username or numeric id is stored; the salt stays on the operator's machine.
+
+Trade-offs and what is not yet verified:
+
+- To be able to answer an unlisted account at all, Telegram DMs are set to
+  `dmPolicy: open`, so the hook is the only door for DMs. `scripts/telegram_setup.sh`
+  checks the hook is registered and otherwise reverts to OpenClaw's hard allowlist
+  (unlisted accounts then get silence, not the notice). If the plugin were disabled
+  later without rerunning that script, DMs would be open to anyone.
+- Slash commands are limited to the host with `commands.allowFrom.telegram`. OpenClaw
+  answers a denied native command with its own refusal, not the private-beta notice.
+- Groups still use OpenClaw's `groupAllowFrom`; unlisted group members are ignored
+  without a notice.
+- Guests are admitted to the model (it has to read "I'm in"); the RSVP-only limit is
+  on what the tool will do for them, not on conversation.
+- Verified so far: the admission logic (`tests/gate_test.mjs`), guest limits
+  (`tests/test_iteration2.py`), the hook registered in the running Gateway, and an
+  operator-side agent turn passing through it. **Not yet verified: a real unlisted
+  Telegram account receiving the notice, and a listed guest account.**

@@ -65,6 +65,13 @@ class ChannelBoundIdentity(ClubCase):
         self.ok("club", "invite", "--players", "alex,blair,casey,devon")
         os.environ.pop("SUNDAY_CLUB_OPERATOR")
 
+    def op(self, *argv):
+        os.environ["SUNDAY_CLUB_OPERATOR"] = "1"
+        try:
+            return self.ok(*argv)
+        finally:
+            os.environ.pop("SUNDAY_CLUB_OPERATOR")
+
     def tg(self, sender, *argv):
         os.environ["OPENCLAW_CHANNEL_CONTEXT"] = ctx(sender)
         try:
@@ -97,7 +104,27 @@ class ChannelBoundIdentity(ClubCase):
                      ("club", "invite", "--players", "devon"),
                      ("approval", "grant", "--fingerprint", "0" * 16)):
             code, out = self.tg("9002", *argv)
-            self.assertEqual(out["error"]["code"], "not_owner", argv)
+            self.assertEqual(out["error"]["code"], "guest_rsvp_only", argv)
+
+    def test_guest_is_limited_to_rsvp_and_round_status(self):
+        for argv in (("play", "deals"), ("train", "plan"), ("style", "outfit"), ("brief",),
+                     ("audit",), ("activity",), ("club", "outbox"),
+                     ("away", "plan", "--destination", "san diego", "--from", "2026-12-26",
+                      "--to", "2026-12-30", "--rounds", "2", "--total-budget-usd", "200")):
+            code, out = self.tg("9002", *argv)
+            self.assertEqual((code, out["error"]["code"]), (2, "guest_rsvp_only"), argv)
+        for argv in (("whoami",), ("club", "status"), ("club", "rsvp", "--answer", "yes"),
+                     ("club", "rsvp", "--answer", "cancel")):
+            code, out = self.tg("9002", *argv)
+            self.assertEqual(code, 0, (argv, out))
+        events = json.dumps(self.op("audit", "--limit", "50")["entries"])
+        self.assertIn("auth.guest_refused", events)
+
+    def test_host_keeps_every_command(self):
+        for argv in (("play", "deals"), ("train", "plan"), ("brief",), ("club", "status"),
+                     ("approval", "request")):
+            code, out = self.tg("9001", *argv)
+            self.assertEqual(code, 0, (argv, out))
 
     def test_unknown_account_is_refused(self):
         code, out = self.tg("4242", "club", "rsvp", "--answer", "in")

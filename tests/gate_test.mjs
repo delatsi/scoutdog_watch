@@ -1,0 +1,20 @@
+// node tests/gate_test.mjs  (Node 24 runs the TypeScript file directly)
+import assert from "node:assert/strict";
+import { admit, pseudonym, NoticeLimiter, DENIAL_TEXT } from "../plugins/sunday-club-identity/gate.ts";
+const list = { channel: "telegram", identities: { "9001": "sam", "9002": "alex" } };
+assert.deepEqual(admit(list, "telegram", "9001"), { admit: true, role: "host" });
+assert.deepEqual(admit(list, "telegram", "9002"), { admit: true, role: "guest" });
+assert.deepEqual(admit(list, "telegram", "7777"), { admit: false, reason: "not_allowlisted" });
+assert.deepEqual(admit(list, "telegram", "__proto__"), { admit: false, reason: "not_allowlisted" });
+assert.deepEqual(admit(list, "telegram", undefined), { admit: false, reason: "no_sender" });
+assert.deepEqual(admit(list, "discord", "9001"), { admit: false, reason: "not_allowlisted" });
+assert.deepEqual(admit(null, "telegram", "9001"), { admit: false, reason: "allowlist_unavailable" });
+assert.deepEqual(admit(null, undefined, undefined), { admit: true, role: "internal" });
+const p = pseudonym("salt", "telegram", "7777");
+assert.match(p, /^[0-9a-f]{12}$/); assert.ok(!p.includes("7777"));
+assert.equal(p, pseudonym("salt", "telegram", "7777")); assert.notEqual(p, pseudonym("other", "telegram", "7777"));
+const l = new NoticeLimiter(1000);
+assert.equal(l.shouldNotify("a", 0), true); assert.equal(l.shouldNotify("a", 500), false);
+assert.equal(l.shouldNotify("a", 1500), true); assert.equal(l.shouldNotify("b", 600), true);
+assert.equal(DENIAL_TEXT, "The Sunday Club is currently in private beta. Ask the host for an invitation.");
+console.log("gate tests: 16 assertions passed");

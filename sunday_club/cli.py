@@ -68,6 +68,20 @@ def actor(conn, args) -> dict:
     return rsvp.resolve_sender(conn, channel, sender)
 
 
+def guest_gate(conn, args) -> None:
+    """Chat senders who are not the host may only RSVP and see the round."""
+    if trusted_sender() is None or args.fn in GUEST_COMMANDS:
+        return
+    a = actor(conn, args)  # unknown senders and forged identity flags are refused here
+    if not a["is_owner"]:
+        with db.tx(conn):
+            db.audit(conn, a["id"], "auth.guest_refused", "permission",
+                     command=args.fn.__name__.removeprefix("cmd_"))
+        raise AppError("guest_rsvp_only",
+                       "guests can reply to an invitation (in, out, cancel) and see the "
+                       "round; everything else is for the host")
+
+
 def criteria(args, group_default: int = 1) -> ranking.Criteria:
     return ranking.Criteria(
         budget_cents=util.usd_to_cents(args.budget_usd) if getattr(args, "budget_usd", None) else None,
@@ -493,6 +507,9 @@ def build_parser() -> Parser:
     return p
 
 
+GUEST_COMMANDS = (cmd_whoami, cmd_club_rsvp, cmd_club_status)
+
+
 def run(argv: list[str]) -> tuple[int, dict]:
     try:
         # --channel/--sender are global options; accept them anywhere on the line.
@@ -512,6 +529,7 @@ def run(argv: list[str]) -> tuple[int, dict]:
             if demo_now:
                 os.environ["SUNDAY_CLUB_NOW"] = demo_now
             try:
+                guest_gate(conn, args)
                 result = args.fn(conn, args)
             finally:
                 if demo_now:
