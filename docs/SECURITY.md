@@ -119,12 +119,16 @@ not treated as a security boundary.
   plugin hook, or OpenClaw's Telegram exec approvals for the grant step). The
   sandbox would then hold no authoritative state. This is the main piece of
   security work left.
-- **Channel context reaching the sandbox is verified only by test harness.**
-  The tool's handling of `OPENCLAW_CHANNEL_CONTEXT` is tested, and OpenClaw
-  documents that it sets the variable for channel-origin runs. Whether it
-  arrives through the OpenShell backend on a live Telegram message has not
-  been run yet. If it did not arrive, the tool would refuse every action
-  (`no_trusted_sender`) rather than fall back to owner.
+- **Sender identity depends on an operator plugin.** OpenClaw 2026.12.14's
+  Telegram channel does not put the sender id into the exec channel context,
+  so `plugins/sunday-club-identity` sets `OPENCLAW_CHANNEL_CONTEXT` from the
+  Gateway's verified requester on every exec call and strips any value the
+  model supplied as a tool parameter. Verified live for the owner's direct
+  messages (`whoami` in the sandbox: host, "chat channel metadata"). Not yet
+  verified for guests in a group. The plugin runs in the Gateway with the
+  operator's privileges and is part of the trusted base. It does not close
+  B1: a command line that sets the variable itself still wins inside the
+  sandbox.
 - **Host-side CLI bypass.** Anyone with a shell on the host can run the tool
   as operator or edit the database. Application authorization assumes the
   host is trusted.

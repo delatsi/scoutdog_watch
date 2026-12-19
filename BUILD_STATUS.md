@@ -9,8 +9,8 @@ written.
 | Priority | Status | Evidence |
 |---|---|---|
 | 1 Reliability | **Done and verified** | ChatGPT model primary, paid Requesty fallback (one paid call confirmed). Kill-after-commit recovery test passed. One round proposed, totals and all-in price correct in the rehearsal (18/18 checks) |
-| 2 Telegram | **Built and unit-tested; NOT run against a live bot** | Blocked on a bot token and test accounts. `scripts/telegram_setup.sh`, `tests/test_iteration2.py` (channel-bound identity, foursome, waitlist, duplicate, cancel, promotion by channel sender) |
-| 3 Proactive | **Partly verified** | Gateway running; weekly briefing fired on its real cron time with status ok. Delivery to a real destination NOT done (needs Telegram). The discovery prompt was run by hand in the rehearsal, not delivered by the scheduler |
+| 2 Telegram | **Direct messages verified live; group RSVPs NOT yet run** | Bot `@SundayClubGolfBot` connected through OpenClaw's Telegram channel; owner-only allow-list; welcome message delivered; owner's message answered; `whoami` inside the sandbox returned the host with `identity_source: chat channel metadata`. Guest accounts and a group have not been tested |
+| 3 Proactive | **Verified to a real destination** | The scheduler's deal-discovery job, run with run-now through the Gateway, delivered the recommendation to the owner's Telegram (`demo/evidence/discovery-delivered-to-telegram.json`, status ok, delivered). The weekly briefing also fired on its real cron time. The discovery job has not yet fired at its own cron time (Wed 9:00 am PT) |
 | 4 Cohesion | **Done and verified** | TRAIN/STYLE/BRIEF share the upcoming round; replies carry one notice and no internal ids (two automated checks in the rehearsal) |
 | 5 Hardening | **Partly done; two gaps open** | Tool code read-only in the sandbox (denied write recorded). Attack tests A1 to A10 refused. B1 (forged identity variable) and B2 (direct database write) still succeed |
 | 6 Rehearsal | **Done on the local interface** | `demo/transcripts/agent-demo-20261219T011419Z.md`, 12 turns, one session, 18 of 18 host-side checks. Guest replies simulated |
@@ -72,13 +72,17 @@ written.
 
 ## Known issues and unfinished work
 
-- **Telegram has not run live.** Needs `TELEGRAM_BOT_TOKEN` in the
-  environment, a group with the bot (privacy mode off), and the numeric ids
-  of the test accounts in `config/channel-identities.json`. Unverified until
-  then: that `OPENCLAW_CHANNEL_CONTEXT` reaches the OpenShell sandbox on a
-  live message, long polling through this environment's proxy, and one
-  agent turn per group message at acceptable speed.
-- **No scheduled message has reached a real destination.** Same dependency.
+- **Telegram group flow has not run.** Needs a group with the bot (privacy
+  mode off) and the guests' numeric ids. Only the owner's direct messages are
+  verified.
+- **OpenClaw 2026.12.14 does not pass the Telegram sender to tools by
+  itself.** Its Telegram channel leaves the sender id out of the exec channel
+  context. `plugins/sunday-club-identity` (operator-side, in the Gateway)
+  fills it in from the Gateway's verified requester on `before_tool_call`.
+  Before the plugin, the tool refused every chat request (`no_trusted_sender`),
+  which is the intended failure mode.
+- **The cloud container is recycled when idle**, which stops the bot and the
+  scheduler until `WITH_OPENCLAW_GATEWAY=1 scripts/start_services.sh` runs again.
 - **B1 and B2 are open** (forged identity variable; direct database write).
   See `docs/SECURITY.md` section 3 for what would close them.
 - **`--local` and the Gateway are exclusive.** While the Gateway runs,
