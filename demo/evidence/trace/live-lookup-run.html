@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>The Sunday Club: trace of a live lookup</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d2420;--mute:#5d6a63;--line:#d9ddd6;--card:#fff;
+--gateway:#2f6f4f;--operator:#b3541e;--sandbox:#2b5c8a;--ok:#2f6f4f;--bad:#a12b2b}
+@media(prefers-color-scheme:dark){:root{--bg:#141a17;--fg:#e8ece9;--mute:#9aa8a0;--line:#2c3631;
+--card:#1b2320;--gateway:#6cc394;--operator:#f0965a;--sandbox:#7fb4e6;--ok:#6cc394;--bad:#f08080}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:24px;margin:0 0 4px}.sub{color:var(--mute);margin:0 0 24px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--mute);font-size:13px;margin-bottom:20px}
+.meta b{color:var(--fg);font-weight:600}
+.bubble{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+margin:0 0 20px;white-space:pre-wrap}.bubble small{display:block;color:var(--mute);
+text-transform:uppercase;letter-spacing:.06em;font-size:11px;margin-bottom:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin:0 0 10px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.axis{position:relative;height:18px;margin-left:44px;color:var(--mute);font-size:11px}
+.axis span{position:absolute;transform:translateX(-50%)}
+.step{display:grid;grid-template-columns:44px 1fr;margin:0 0 14px}
+.n{color:var(--mute);font-variant-numeric:tabular-nums;padding-top:2px}
+.track{position:relative;height:10px;background:var(--line);border-radius:5px;margin:6px 0 8px}
+.bar{position:absolute;top:0;height:10px;border-radius:5px;min-width:4px}
+.head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.where{font-weight:600}.dur{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card);
+border:1px solid var(--line);border-radius:6px;padding:2px 6px;overflow-wrap:anywhere}
+.res{color:var(--mute);font-size:13px;margin-top:6px;overflow-wrap:anywhere}
+.res b{color:var(--ok)}.res b.bad{color:var(--bad)}
+footer{color:var(--mute);font-size:12px;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+</style></head><body><main>
+<h1>The Sunday Club: trace of a live lookup</h1><p class="sub">One real agent turn, drawn from OpenClaw's own session trajectory.</p>
+<div class="meta"><span><b>Started</b> 2026-12-19 07:28:25 UTC</span>
+<span><b>Duration</b> 69.6s</span><span><b>Model</b> openai/gpt-6-astra</span>
+<span><b>Tool calls</b> 5</span></div>
+<div class="bubble"><small>Request</small>What real golf courses are near me? Then get the real forecast for TPC Harding Park this Sunday, 2026-12-20.</div>
+<div class="legend"><span><i class="dot" style="background:var(--gateway)"></i>OpenClaw Gateway: reads the skill&#x27;s instructions</span><span><i class="dot" style="background:var(--operator)"></i>Operator-side tool (outside the sandbox): the only network path: two public hosts</span><span><i class="dot" style="background:var(--sandbox)"></i>OpenShell sandbox (no network): runs the sunday-club tool</span></div><div class="axis"><span style="left:0%">0s</span><span style="left:25%">17s</span><span style="left:50%">35s</span><span style="left:75%">52s</span><span style="left:100%">70s</span></div><div class="step"><div class="n">1</div><div><div class="head"><span class="where" style="color:var(--gateway)">OpenClaw Gateway</span><span class="dur">+2.7s, took 0.1s</span></div><div class="track"><div class="bar" style="left:3.83%;width:0.60%;background:var(--gateway)"></div></div><code>skills_read {&quot;name&quot;: &quot;play&quot;}</code><div class="res"><b class="">ok</b> skill instructions loaded</div></div></div><div class="step"><div class="n">2</div><div><div class="head"><span class="where" style="color:var(--operator)">Operator-side tool (outside the sandbox)</span><span class="dur">+2.7s, took 50.6s</span></div><div class="track"><div class="bar" style="left:3.94%;width:72.65%;background:var(--operator)"></div></div><code>live_lookup {&quot;kind&quot;: &quot;courses&quot;}</code><div class="res"><b class="">ok</b> data_status: live-observed; source: OpenStreetMap via Overpass API (© OpenStreetMap contributors, ODbL); retrieved_at: 2026-12-19T07:17:03+00:00; served_from: saved lookup from 2026-12-19T07:17:03+00:00; a fresh lookup failed just now (overpass-api.de did not answer after 3 tries: URLError: &lt;urlopen error [Errno 104] Connection reset by peer&gt;); courses: 37 (first: Presidio Golf Course)</div></div></div><div class="step"><div class="n">3</div><div><div class="head"><span class="where" style="color:var(--sandbox)">OpenShell sandbox (no network)</span><span class="dur">+57.9s, took 3.2s</span></div><div class="track"><div class="bar" style="left:83.17%;width:4.56%;background:var(--sandbox)"></div></div><code>sandbox_exec sunday-club play courses</code><div class="res"><b class="">ok</b> data_status: live-observed; source: OpenStreetMap via Overpass API (© OpenStreetMap contributors, ODbL); retrieved_at: 2026-12-19T07:17:03+00:00; courses: 15 (first: Presidio Golf Course)</div></div></div><div class="step"><div class="n">4</div><div><div class="head"><span class="where" style="color:var(--operator)">Operator-side tool (outside the sandbox)</span><span class="dur">+61.1s, took 0.6s</span></div><div class="track"><div class="bar" style="left:87.75%;width:0.86%;background:var(--operator)"></div></div><code>live_lookup {&quot;kind&quot;: &quot;weather&quot;, &quot;course&quot;: &quot;TPC Harding Park&quot;, &quot;date&quot;: &quot;2026-12-20&quot;}</code><div class="res"><b class="">ok</b> data_status: live-observed; source: US National Weather Service forecast (api.weather.gov, public domain); retrieved_at: 2026-12-19T07:29:26+00:00; place: TPC Harding Park; date: 2026-12-20; high_f: 62; low_f: 42; rain_chance_pct: 99; wind_mph: 25; summary: Mostly Cloudy then Light Rain; label: LIVE FORECAST: National Weather Service, retrieved 2026-12-19T07:29:26+00:00; forecasts change</div></div></div><div class="step"><div class="n">5</div><div><div class="head"><span class="where" style="color:var(--sandbox)">OpenShell sandbox (no network)</span><span class="dur">+61.7s, took 2.4s</span></div><div class="track"><div class="bar" style="left:88.64%;width:3.43%;background:var(--sandbox)"></div></div><code>sandbox_exec sunday-club weather show --course &quot;TPC Harding Park&quot; --date 2026-12-20</code><div class="res"><b class="">ok</b> data_status: live-observed; source: US National Weather Service forecast (api.weather.gov, public domain); retrieved_at: 2026-12-19T07:29:26+00:00; place: TPC Harding Park; date: 2026-12-20; high_f: 62; low_f: 42; rain_chance_pct: 99; wind_mph: 25; summary: Mostly Cloudy then Light Rain; label: LIVE FORECAST: National Weather Service, retrieved 2026-12-19T07:29:26+00:00; forecasts change</div></div></div>
+<div class="bubble"><small>Reply sent</small>The closest courses include Presidio, Gleneagles and Lincoln Park; Harding Park is 5.4 miles away.
+
+<b>Nearby real courses</b> — straight-line distances from your saved San Francisco home point:
+- Presidio Golf Course — 2.8 miles
+- Gleneagles Golf Course — 4.1 miles
+- Lincoln Park Golf Course — 4.4 miles
+- Golden Gate Park Golf Course — 4.7 miles
+- TPC Harding Park — 5.4 miles
+
+Source: saved OpenStreetMap results; the fresh lookup failed. This list has no tee times or prices.
+
+<b>Harding Park — Sunday, Dec 20:</b> Mostly cloudy, then light rain. High <b>62°F</b>, <b>99% rain chance</b>, winds <b>25 mph</b>; overnight low <b>42°F</b>.
+
+National Weather Service, retrieved Friday, Dec 18 at 11:29 pm PT.
+
+Send me what you see on a booking page and I’ll rank it.</div>
+<footer>Generated by scripts/trace_view.py from an exported OpenClaw trajectory. Shown: request, tool names
+and arguments, a short result summary, timings, model and reply. Left out: system prompt, account and
+sender details. Time between bars is the model deciding what to do next.</footer></main></body></html>
