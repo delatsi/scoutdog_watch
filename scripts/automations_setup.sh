@@ -4,7 +4,7 @@
 set -euo pipefail
 . "$(dirname "$0")/env.sh"; cd "$REPO"
 OWNER=$(python3 -c "import json;d=json.load(open('config/channel-identities.json'))['identities'];print(next(k for k,v in d.items() if v=='sam'))")
-have() { $OC automations list 2>/dev/null | grep -q "$1"; }
+have() { local l; l=$($OC automations list 2>/dev/null) || true; grep -q "$1" <<<"$l"; }
 have sunday-club-deal-disc || $OC automations add --name sunday-club-deal-discovery \
   --cron "0 9 * * 3" --tz America/Los_Angeles --session isolated --agent main \
   --message "Scheduled run: send the owner this weekend's golf recommendation." \
