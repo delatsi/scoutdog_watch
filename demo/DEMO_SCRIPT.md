@@ -57,7 +57,7 @@ the same lines on screen as captions. Do one or the other for every shot.
 |---|---|---|---|---|
 | 1 | 0:00 | "Getting four people onto a golf course takes three apps and a group chat. The Sunday Club is one OpenClaw agent that does it. Play more, plan less." | Title card | Name, tagline |
 | 2 | 0:10 | "I didn't ask for this. OpenClaw's scheduler ran the job and the agent opened the conversation." | Terminal: `openclaw --profile sundayclub automations list \| grep sunday-club \| cut -c38-112` (the cut hides the column with your Telegram id), then `openclaw --profile sundayclub automations run <deal-discovery id> --wait`. Cut to phone: the message arrives. | The weekly schedule; the top pick with reasons; "Want me to invite the crew?"; the sample-data notice |
-| 3 | 0:30 | "It knows who I am from Telegram itself, not from what I type." | Phone: "Who am I?" | "Sam, the host" |
+| 3 | 0:30 | "It knows who I am from Telegram itself, not from what I type." | Phone: "Who am I?" | "host", and the linked demo profile Sam (your Telegram name may also appear) |
 | 4 | 0:40 | "Real data when it's real: an actual course, the actual forecast, with the source." | Phone: "What's the forecast at TPC Harding Park on <a date within 6 days>?" | "National Weather Service, retrieved <time>" |
 
 Say "run now" out loud for shot 2 if you trigger it by hand; do not present it
