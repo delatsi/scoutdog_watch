@@ -6,10 +6,15 @@ set -euo pipefail
 . "$(dirname "$0")/env.sh"
 LOGS="${LOG_DIR:-${TMPDIR:-/tmp}/sunday-club-logs}"; mkdir -p "$LOGS"
 
+# Capture first, then match: with pipefail, `cmd | grep -q` fails when grep exits
+# early and the writer dies on the closed pipe (openshell exits 101).
+os_up() { local s; s=$(openshell status 2>/dev/null) || true; grep -q Connected <<<"$s"; }
+oc_up() { local s; s=$($OC gateway status 2>/dev/null) || true; grep -q 'Connectivity check: ok' <<<"$s"; }
+
 if ! docker info >/dev/null 2>&1; then
   echo "== starting dockerd"; (nohup dockerd >"$LOGS/dockerd.log" 2>&1 &); sleep 8
 fi
-if ! openshell status 2>/dev/null | grep -q Connected; then
+if ! os_up; then
   echo "== starting the OpenShell gateway"
   export OPENSHELL_LOCAL_TLS_DIR="$HOME/.local/state/openshell/tls"
   mkdir -p "$HOME/.local/state/openshell/gateway"
@@ -26,12 +31,12 @@ if ! openshell status 2>/dev/null | grep -q Connected; then
   openshell gateway add https://127.0.0.1:17670 --local --name openshell >/dev/null 2>&1 || true
 fi
 openshell status 2>&1 | sed -n 3,7p || true
-openshell status 2>/dev/null | grep -q Connected \
+os_up \
   || echo "WARNING: OpenShell gateway is not connected; see $LOGS/openshell-gateway.log" >&2
-if [ "${WITH_OPENCLAW_GATEWAY:-0}" = "1" ] && ! $OC gateway status 2>/dev/null | grep -q 'Connectivity check: ok'; then
+if [ "${WITH_OPENCLAW_GATEWAY:-0}" = "1" ] && ! oc_up; then
   echo "== starting the OpenClaw Gateway (needed for scheduled automations)"
   (nohup $OC gateway run >"$LOGS/openclaw-gateway.log" 2>&1 &); sleep 20
-  for _ in $(seq 1 12); do $OC gateway status 2>/dev/null | grep -q 'Connectivity check: ok' && break; sleep 10; done
+  for _ in $(seq 1 12); do oc_up && break; sleep 10; done
   $OC gateway status 2>/dev/null | clean | grep -E 'Connectivity|Listening' \
     || echo "WARNING: OpenClaw Gateway is not answering yet; see $LOGS/openclaw-gateway.log" >&2
 fi
