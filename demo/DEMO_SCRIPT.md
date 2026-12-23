@@ -32,12 +32,31 @@ identity modes and switching resets the demo data:
 2. Then run `scripts/reset.sh` and record **Part 2** (terminal mode, guests simulated).
 3. Record **Part 3** last.
 
+## Checks before you press record
+
+1. Only one machine is running the bot (the build container's Gateway is stopped).
+2. Decide the model and say which in the write-up: `scripts/use_model.sh show`.
+   Requesty turns take about 85 seconds, the ChatGPT model about 40; trim the waits.
+3. Dry-run each part once, in order, then reset and record. A dry run of Part 2
+   changes the data, so run `scripts/reset.sh` again before the real take.
+4. The sample tee times sit on a fixed demo calendar (the weekend of Dec 19 to
+   20). Say "sample data on a fixed demo calendar" once so the dates do not look stale.
+5. Shot 4 needs a date within six days of today, or the forecast is out of range.
+6. Nothing sensitive on screen: no env file, no `config/channel-identities.json`,
+   no unmasked `automations list`, no Requesty or AWS console tabs.
+7. After Part 2 the bot is in terminal mode. When you finish recording, run
+   `scripts/telegram_setup.sh` to put the Telegram bot back for judges.
+
+Voice: narration is not required by the challenge, but clarity of the demo is a
+judging criterion. Either read the "Say" column aloud, or record silently and put
+the same lines on screen as captions. Do one or the other for every shot.
+
 ## Part 1: Telegram (about 50 seconds)
 
 | # | Time | Say | Do | Must be visible |
 |---|---|---|---|---|
 | 1 | 0:00 | "Getting four people onto a golf course takes three apps and a group chat. The Sunday Club is one OpenClaw agent that does it. Play more, plan less." | Title card | Name, tagline |
-| 2 | 0:10 | "I didn't ask for this. OpenClaw's scheduler ran the job and the agent opened the conversation." | Terminal: `openclaw --profile sundayclub automations list \| grep sunday-club`, then `openclaw --profile sundayclub automations run <deal-discovery id> --wait`. Cut to phone: the message arrives. | The weekly schedule; the top pick with reasons; "Want me to invite the crew?"; the sample-data notice |
+| 2 | 0:10 | "I didn't ask for this. OpenClaw's scheduler ran the job and the agent opened the conversation." | Terminal: `openclaw --profile sundayclub automations list \| grep sunday-club \| cut -c38-112` (the cut hides the column with your Telegram id), then `openclaw --profile sundayclub automations run <deal-discovery id> --wait`. Cut to phone: the message arrives. | The weekly schedule; the top pick with reasons; "Want me to invite the crew?"; the sample-data notice |
 | 3 | 0:30 | "It knows who I am from Telegram itself, not from what I type." | Phone: "Who am I?" | "Sam, the host" |
 | 4 | 0:40 | "Real data when it's real: an actual course, the actual forecast, with the source." | Phone: "What's the forecast at TPC Harding Park on <a date within 6 days>?" | "National Weather Service, retrieved <time>" |
 
@@ -95,7 +114,7 @@ Proof the numbers are the tool's, not the model's (two-second insert):
 |---|---|---|---|---|
 | 12 | 2:20 | "Every tool call ran inside NVIDIA OpenShell. This is the whole policy: code read-only, one writable folder, no network." | `cat security/openshell-policy.yaml` | `read_only`, `read_write`, `hard_requirement`, no network section |
 | 13 | 2:30 | "Same sandbox, now misbehaving: a forbidden file, a write outside the workspace, a network call, and an attempt to rewrite the approval code. All denied by the sandbox, not by the model being polite." | `ask "Run the sandbox self-test."` | Lines 1 to 6: ALLOWED, ALLOWED, then four DENIED |
-| 14 | 2:42 | "OpenShell's own log of the network denial." | `openshell logs <sandbox name> \| grep DENIED \| tail -3` | `NET:OPEN ... DENIED ... example.com:443` |
+| 14 | 2:42 | "OpenShell's own log of the network denial." | `openshell logs "$(openshell sandbox list \| awk 'NR==2{print $1}')" \| grep DENIED \| tail -3` (check beforehand that this prints the sandbox's log; otherwise copy the name from `openshell sandbox list`) | `NET:OPEN ... DENIED ... example.com:443` |
 | 15 | 2:50 | "And what is still open: from inside the sandbox the state database is writable and the identity variable can be forged. That is documented, not hidden." | `tail -5 security/evidence/06-attack-tests.txt` | The two OPEN GAP lines |
 | 16 | 2:58 | "The Sunday Club. Play more, plan less." | Repo URL card | |
 
