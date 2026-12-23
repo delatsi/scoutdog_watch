@@ -161,8 +161,9 @@ Off by default; with it off nothing changes.
 - The switch is a row in the state database, so the open database-tampering
   gap (B2) applies: a compromised agent could turn it on. It cannot make a
   simulated reply look real through the tool, but it could write rows directly.
-- Verified: `tests/test_demo_crew.py` (14 tests). **Not yet verified: an
-  agent turn from Telegram using it.**
+- Verified: `tests/test_demo_crew.py` (14 tests). Also run from the host's
+  Telegram chat on the EC2 bot (Dec 22-23): the audit log shows `rsvp.simulated`
+  and the waitlist promotion.
 
 ## Private beta admission (added after iteration 2)
 
@@ -198,5 +199,6 @@ Trade-offs and what is not yet verified:
   on what the tool will do for them, not on conversation.
 - Verified so far: the admission logic (`tests/gate_test.mjs`), guest limits
   (`tests/test_iteration2.py`), the hook registered in the running Gateway, and an
-  operator-side agent turn passing through it. **Not yet verified: a real unlisted
-  Telegram account receiving the notice, and a listed guest account.**
+  operator-side agent turn passing through it. A real unlisted Telegram
+  account was refused with the notice and logged as `not_allowlisted` (Dec 22).
+  **Not yet verified: a listed guest account.**

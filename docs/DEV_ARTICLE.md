@@ -1,20 +1,4 @@
-<!--
-DRAFT, not published. Uses the official submission template headings (copied
-from the challenge page on 2026-12-23). Submissions are due December 23, 2026
-at 11:59 PM PT.
-
-Before posting:
-  1. Replace every [BRACKETED] item. Rewrite the first-person parts in your own voice.
-  2. The template asks for a PUBLIC repository. The repo is private today.
-  3. Embed the video. A North Pole Security entry must show OpenShell in the video.
-  4. Submit the OpenShell feedback survey (required for the security award):
-     https://dev.to/survey/openshell-feedback-survey-9c7dbf60
-  5. Confirm you live in a country listed in the challenge FAQ for the security award.
-  6. Tag: #openclawchallenge (required), plus up to three more.
-  7. Delete this comment.
-Statements marked [VERIFY] depend on tests that had not been completed when
-this was drafted. Remove or reword them if they are still not done.
--->
+<!-- Published Dec 23, 2026: https://dev.to/delatsi/the-sunday-club-a-golf-concierge-that-herds-the-foursome-built-on-openclaw-and-fenced-in-with-1o4f -->
 
 **Title:** The Sunday Club: a golf concierge that herds the foursome, built on OpenClaw and fenced in with OpenShell
 
@@ -51,8 +35,9 @@ price or the group changes, my approval is void.
 - Tee times in the main demo are **synthetic fixtures**, labelled in every reply.
 - Real tee-time offers come from **me**: I send a screenshot or link from a
   booking site and the agent ranks what is shown. No booking site is queried
-  automatically, because none that I checked permits it. [VERIFY: the ranked
-  run with real screenshots completed end to end]
+  automatically, because none that I checked permits it. This path is built and
+  unit-tested with invented rows; in practice a phone screenshot shows very few
+  tee times at once, so it is clumsy, and the video uses the fixtures.
 - Course names and locations are real (OpenStreetMap). Forecasts are real (US
   National Weather Service). Both show their source and retrieval time.
 
@@ -94,43 +79,43 @@ cancellation promotes the next person in one SQLite transaction. A concurrency
 test fires simultaneous replies at the last seat and checks that it is never
 double-booked.
 
-Here is one real run drawn from OpenClaw's own session record (request, tool
-calls, where each ran, timings, reply):
-
-[IMAGE: screenshot of demo/evidence/trace/live-lookup-run.html]
+One real run, drawn from OpenClaw's own session record (request, tool calls,
+where each ran, timings, reply), is saved in the repository at
+`demo/evidence/trace/live-lookup-run.html`.
 
 ## Demo
 
-[EMBED: video, about three minutes]
-
-[IMAGE: Telegram screenshot of the scheduled recommendation arriving unprompted]
+{% embed https://youtu.be/u-Bvil1qQu0 %}
 
 What the video shows, all recorded from the running system:
 
-1. The scheduled recommendation arriving in Telegram without a prompt.
-2. Inviting the crew; three confirmed, the fourth waitlisted; a duplicate reply
-   ignored; a cancellation promoting the next player. [Guest replies in this
-   part are simulated and labelled as such, unless you recorded real accounts.]
-3. Approval of an exact plan, then a price change voiding it.
-4. The briefing.
-5. Two morning rounds in San Diego over Dec 26 to 30 for under $200, family
+1. Inviting the crew; three confirmed, the fourth waitlisted; a duplicate reply
+   ignored; a cancellation promoting the next player. The guests are a
+   synthetic crew: I ask the bot to simulate their replies, every one is
+   labelled and audited as simulated, and the seats are decided by the same
+   code path as real replies.
+2. Approval of an exact plan, then a price change voiding it.
+3. The briefing.
+4. Two morning rounds in San Diego over Dec 26 to 30 for under $200, family
    time respected; then the same request at $150, answered with "won't fit".
-6. OpenShell denying a forbidden file read, a write outside the workspace, a
+5. OpenShell denying a forbidden file read, a write outside the workspace, a
    network call and an attempt to modify the tool's own code.
+
+Not in the video: the weekly scheduled recommendation arriving in Telegram
+unprompted. That does run; the run record is in `demo/evidence/README.md`.
 
 ## Track
 
 **All I Want for Clawmas.** This is a small, practical thing that saves the
 organiser of a regular foursome the weekly back-and-forth, and fits a couple of
-rounds into the holidays without a family argument. [One sentence in your own
-words on how much time it saves you.]
+rounds into the holidays without a family argument.
 
 Honest note on ease of adoption: setup needs OpenClaw, Docker and OpenShell.
 It is one script, but it is not one click.
 
 ## North Pole Security: NVIDIA OpenShell Award
 
-Yes, entering. [CONFIRM eligibility and that the survey is submitted.]
+Yes, entering.
 
 OpenShell is the sandbox backend for every tool call the agent makes.
 
@@ -172,7 +157,8 @@ sandboxed CLI can read them. The agent's sandbox still has zero egress.
 - Sender identity comes from Gateway channel metadata, never from message text.
 - Private beta: a Gateway hook refuses unlisted Telegram accounts before any
   model or tool call, and logs the attempt with a salted hash and no message
-  content. [VERIFY: tested with a real unlisted account]
+  content. Seen live by accident: my own account was refused with the
+  private-beta notice until I put the right Telegram id on the list.
 - Guests can only RSVP and see the round. The host alone can propose, invite,
   change the price, approve or get the handoff.
 - Approval is tied to a fingerprint of the exact round, price and group.
@@ -187,8 +173,6 @@ host-side service the sandbox can only call; that is designed and not built.
 Saved weather and course lookups sit in the same writable workspace.
 
 ### OpenShell feedback
-
-[Rewrite in your own words; these are the points from the build log.]
 
 What worked well:
 
@@ -212,14 +196,14 @@ Where there was friction:
 
 ## Setup
 
-Repository: [PUBLIC REPO URL]
+Repository: https://github.com/delatsi/scoutdog_watch
 
 Tested with OpenClaw 2026.12.14 (Node 24), OpenShell 0.1.11, Docker, Python
-3.11+, on Ubuntu 24.04 x86-64.
+3.11+, on Ubuntu 24.04 (x86-64, and ARM on the EC2 host the bot runs on).
 
 ```bash
 scripts/setup.sh          # OpenClaw profile + OpenShell sandbox image and policy
-scripts/test.sh           # 78 offline unit tests + admission-gate checks
+scripts/test.sh           # 92 offline unit tests + admission-gate checks
 scripts/smoke.sh          # deterministic fixture walk-through, no model needed
 scripts/agent_demo.sh     # 12 real agent turns with host-side state checks
 security/run_evidence.sh  # regenerate the allow/deny evidence
@@ -228,14 +212,13 @@ security/run_evidence.sh  # regenerate the allow/deny evidence
 `scripts/reset.sh` returns everything to the seeded state. Telegram is optional
 (`scripts/telegram_setup.sh`); without it the same flow runs from the terminal.
 The live bot is in private beta, so there are no shared test credentials: the
-terminal path above is the way to try it. An AWS guide is in
-`docs/DEPLOY_AWS.md`; it has not been run yet.
+terminal path above is the way to try it. The bot in the video runs on a small
+EC2 instance set up from `docs/DEPLOY_AWS.md`.
 
 ## Agent Session
 
-[Optional: upload a curated transcript at https://dev.to/agent_sessions/new and
-embed it. `demo/transcripts/agent-demo-20261223T000707Z.md` is the latest 12-turn
-rehearsal; remove nothing that changes its meaning.]
+The latest 12-turn rehearsal, with the host-side state checks after each turn,
+is in the repository: [agent-demo-20261223T000707Z.md](https://github.com/delatsi/scoutdog_watch/blob/claude/zealous-einstein-4mitho/demo/transcripts/agent-demo-20261223T000707Z.md).
 
 **Disclosures**
 
@@ -244,7 +227,7 @@ rehearsal; remove nothing that changes its meaning.]
 - Data: OpenStreetMap (© OpenStreetMap contributors, ODbL) and the US National
   Weather Service. No tee-time provider is accessed automatically.
 - All players, courses and prices in the fixtures are invented. Guest replies
-  in the recorded terminal run are simulated and labelled.
+  in the video and in the recorded terminal run are simulated and labelled.
 - Built during the challenge window with an AI coding assistant; no
   pre-existing code.
 - No paid service is required to reproduce the fixture demo.
@@ -253,8 +236,8 @@ rehearsal; remove nothing that changes its meaning.]
 
 - Real-offer ranking depends on the model reading a screenshot correctly; the
   stored values are shown back, not verified against the site.
-- Group RSVPs over Telegram with separate guest accounts: [VERIFY or state "not
-  tested; guest replies were simulated"].
+- Group RSVPs over Telegram with separate guest accounts: not tested; guest
+  replies were simulated.
 - The weekly discovery job has been run on demand and a one-shot copy fired on
   schedule; the weekly job itself had not yet reached its own slot.
 - The two sandbox gaps above.

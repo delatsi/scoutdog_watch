@@ -119,7 +119,7 @@ sunday-club club propose --tee-time bay-004
 sunday-club --channel sim --sender sim-alex club rsvp --answer in
 ```
 
-### Telegram (built, not yet run live)
+### Telegram (direct messages run live; group RSVPs with guest accounts not tested)
 
 ```bash
 export TELEGRAM_BOT_TOKEN=...                 # from @BotFather; never commit it
