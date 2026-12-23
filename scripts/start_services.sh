@@ -17,14 +17,22 @@ if ! openshell status 2>/dev/null | grep -q Connected; then
     --output-dir "$OPENSHELL_LOCAL_TLS_DIR" --server-san host.openshell.internal >/dev/null 2>&1
   (STATE_DIRECTORY="$HOME/.local/state/openshell/gateway" nohup openshell-gateway \
      >"$LOGS/openshell-gateway.log" 2>&1 &)
-  for _ in $(seq 1 60); do grep -q 'Gateway listener bound' "$LOGS/openshell-gateway.log" 2>/dev/null && break; sleep 2; done
-  openshell gateway list 2>/dev/null | grep -q openshell \
-    || openshell gateway add https://127.0.0.1:17670 --local --name openshell >/dev/null
+  for _ in $(seq 1 60); do
+    grep -q 'Gateway listener bound' "$LOGS/openshell-gateway.log" 2>/dev/null && break
+    (exec 3<>/dev/tcp/127.0.0.1/17670) 2>/dev/null && break     # listening, whatever it logged
+    sleep 2
+  done
+  # Register it with the CLI. Harmless if it is already registered.
+  openshell gateway add https://127.0.0.1:17670 --local --name openshell >/dev/null 2>&1 || true
 fi
-openshell status | sed -n 3,7p
+openshell status 2>&1 | sed -n 3,7p || true
+openshell status 2>/dev/null | grep -q Connected \
+  || echo "WARNING: OpenShell gateway is not connected; see $LOGS/openshell-gateway.log" >&2
 if [ "${WITH_OPENCLAW_GATEWAY:-0}" = "1" ] && ! $OC gateway status 2>/dev/null | grep -q 'Connectivity check: ok'; then
   echo "== starting the OpenClaw Gateway (needed for scheduled automations)"
   (nohup $OC gateway run >"$LOGS/openclaw-gateway.log" 2>&1 &); sleep 20
-  $OC gateway status 2>/dev/null | clean | grep -E 'Connectivity|Listening'
+  for _ in $(seq 1 12); do $OC gateway status 2>/dev/null | grep -q 'Connectivity check: ok' && break; sleep 10; done
+  $OC gateway status 2>/dev/null | clean | grep -E 'Connectivity|Listening' \
+    || echo "WARNING: OpenClaw Gateway is not answering yet; see $LOGS/openclaw-gateway.log" >&2
 fi
 echo "logs: $LOGS"
