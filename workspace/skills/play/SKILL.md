@@ -14,7 +14,9 @@ When a scheduled run asks for the weekend recommendation, or the owner asks
 sunday-club play deals
 ```
 
-It uses the owner's saved preferences and the coming weekend. Write a message
+Run it exactly like that, with no dates or other options: the tool works out
+the coming weekend itself (its calendar can differ from the date you think it
+is). It uses the owner's saved preferences. Write a message
 that opens the conversation: the top pick in one line with its two best
 reasons from `why`, then one or two runners-up in a line each, then the
 invitation: "Want me to invite the crew for <top pick>?" Do not ask anything

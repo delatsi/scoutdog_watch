@@ -15,6 +15,10 @@ if [ ! -s "$ENVF" ]; then
   read -r -s -p "Telegram bot token (input hidden): " TOKEN; echo
   umask 077; printf 'TELEGRAM_BOT_TOKEN=%s\n' "$TOKEN" > "$ENVF"; unset TOKEN
 fi
+if ! grep -q '^REQUESTY_API_KEY=' "$ENVF"; then
+  read -r -s -p "Requesty API key for the model (input hidden; Enter to skip and use ChatGPT sign-in): " RKEY; echo
+  [ -n "$RKEY" ] && printf 'REQUESTY_API_KEY=%s\n' "$RKEY" >> "$ENVF"; unset RKEY
+fi
 set -a; . "$ENVF"; set +a
 if [ ! -f config/channel-identities.json ]; then
   read -r -p "Your numeric Telegram user id (the host): " OWNER
@@ -25,8 +29,14 @@ fi
 
 LOG_DIR="$HOME/.sunday-club/logs" scripts/start_services.sh       # Docker check + OpenShell gateway
 scripts/setup.sh
-read -r -p "Sign in to ChatGPT for the model now? Needed once per machine [Y/n] " A
-if [ "${A:-y}" != "n" ] && [ "${A:-y}" != "N" ]; then
+if grep -q '^REQUESTY_API_KEY=' "$ENVF"; then
+  scripts/use_model.sh requesty | tail -1          # paid API is primary
+  read -r -p "Also sign in to ChatGPT as a fallback model? [y/N] " A; A="${A:-n}"
+else
+  scripts/use_model.sh chatgpt | tail -1
+  A=y
+fi
+if [ "$A" = "y" ] || [ "$A" = "Y" ]; then
   echo "== device-code sign-in: open the link it prints on any device"
   openclaw --profile sundayclub models auth login --provider openai
 fi

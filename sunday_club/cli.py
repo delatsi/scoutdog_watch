@@ -385,6 +385,9 @@ def cmd_play_deals(conn, args):
         query={"destination": dest, "from": d1.isoformat(), "to": d2.isoformat(),
                "budget_usd_per_player": prefs["default_budget_usd"], "group_size": group,
                "desired": win.get("desired")},
+        **({"hint": "nothing on those dates; the sample data follows the tool's own calendar. "
+                    "Run `play deals` again with no --from/--to."}
+           if provider.name == "fixture" and not found and args.date_from else {}),
         next_action="If the owner says yes: `club propose --tee-time <id of their pick>` "
                     "then `club invite --players ...`.")
     return out
