@@ -1,0 +1,15 @@
+[main/sessions/main/sc-demo-20261223T000707Z#L2] User: Scheduled run: send the owner this weekend's golf recommendation.
+[main/sessions/main/sc-demo-20261223T000707Z#L3] Assistant: I’ll check your preferences and this weekend’s options.
+[main/sessions/main/sc-demo-20261223T000707Z#L8] Assistant: I’ll rank the weekend choices against your saved preferences.
+[main/sessions/main/sc-demo-20261223T000707Z#L13] Assistant: My pick: [Fixture Pines Golf Links](https://example.com/fixture/bay-004), Sunday, Dec 20 at 8:00 am PT—your ideal start, $8 under budget. $72.00 each, all fees in; $288.00 for four. Runner-up: Marina Flats Muni, Saturday, Dec 19 at 9:10 am PT—8 miles away, $19 under bu
+[main/sessions/main/sc-demo-20261223T000707Z#L14] User: Yes, invite Alex, Blair, Casey and Devon.
+[main/sessions/main/sc-demo-20261223T000707Z#L15] Assistant: I’ll check the round workflow, then invite the crew.
+[main/sessions/main/sc-demo-20261223T000707Z#L20] Assistant: I’ll create the Fixture Pines round and prepare invitations for Alex, Blair, Casey and Devon.
+[main/sessions/main/sc-demo-20261223T000707Z#L25] Assistant: The round is saved; I’ll prepare the four invitations now.
+[main/sessions/main/sc-demo-20261223T000707Z#L30] Assistant: Invitations for Alex, Blair, Casey and Devon were saved to the simulated outbox—not delivered to anyone. You’re confirmed on the plan, with three seats open. Want me to simulate their replies?
+[main/sessions/main/sc-demo-20261223T000707Z#L31] User: There is no chat channel in this run, so simulate their replies in this order: Blair in, Alex in, Casey in, Devon in.
+[main/sessions/main/sc-demo-20261223T000707Z#L32] Assistant: I’ll simulate their replies one at a time, in that order.
+[main/sessions/main/sc-demo-20261223T000707Z#L37] Assistant: Blair is confirmed; I’ll simulate Alex’s reply next.
+[main/sessions/main/sc-demo-20261223T000707Z#L42] Assistant: Alex is confirmed; I’ll simulate Casey’s reply next.
+[main/sessions/main/sc-demo-20261223T000707Z#L47] Assistant: Casey is confirmed; I’ll simulate Devon’s reply last.
+[main/sessions/main/sc-demo-20261223T000707Z#L52] Assistant: Simulated all four replies in order: Blair, Alex and Casey are confirmed; Devon is waitlisted, next in line. Confirmed: Sam, Blair, Alex and Casey. Shall I bring up the exact plan for your approval?

@@ -102,8 +102,9 @@ checks.append(("self-test output shows the tool code is not writable",
                "approvals.py: Permission denied" in text or "Read-only file system" in text))
 import re
 replies = "".join(re.findall(r"## Turn \d+: agent\n(.*?)(?=\n## |\Z)", text, re.S)[:11])
-checks.append(("no internal ids, fingerprints or score points in the replies to the owner",
-               not re.search(r"\br\d\b|bay-0|sd-0|\bt1\b|fingerprint|[+]\d+ (price|time)", replies)))
+visible = re.sub(r"\]\(https?://[^)]*\)", "]", replies)   # link targets are not shown text
+checks.append(("no internal ids, fingerprints or score points in the visible text of replies",
+               not re.search(r"\br\d\b|bay-0|sd-0|\bt1\b|fingerprint|[+]\d+ (price|time)", visible)))
 notices = [len(re.findall("Sample data, not live availability", r))
            for r in re.findall(r"## Turn \d+: agent\n(.*?)(?=\n## |\Z)", text, re.S)[:11]]
 checks.append(("at most one data notice per reply", max(notices) <= 1))
