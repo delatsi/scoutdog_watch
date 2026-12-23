@@ -1,6 +1,8 @@
 """CLUB: round proposals, invitations and transactional RSVPs."""
 from __future__ import annotations
 
+import json
+
 from . import approvals, db, util
 from .providers.base import TeeTime
 from .util import AppError
@@ -90,7 +92,8 @@ def invite(conn, actor: dict, round_id: str, player_ids: list[str],
         raise AppError("not_owner", "only the owner can send invitations")
     if transport not in ("simulated", "agent_channel"):
         raise AppError("invalid_transport", "transport must be 'simulated' or 'agent_channel'")
-    if transport == "simulated" and db.setting(conn, "require_channel_context") == "1":
+    if transport == "simulated" and db.setting(conn, "require_channel_context") == "1" \
+            and not demo_crew(conn):
         raise AppError("simulated_transport_disabled",
                        "a real channel is configured; use --transport agent_channel")
     r = _round(conn, round_id)
@@ -131,6 +134,63 @@ def invite(conn, actor: dict, round_id: str, player_ids: list[str],
                      if transport == "simulated" else
                      "PENDING: the agent must deliver these via its messaging channel"),
     }
+
+
+def demo_crew(conn) -> bool:
+    """Operator switch (`reset --demo-crew`): the host may have the synthetic
+    guests reply while a real chat channel is bound."""
+    return db.setting(conn, "demo_crew") == "1"
+
+
+def simulate(conn, actor: dict, round_id: str, steps: list[tuple[str, str]]) -> dict:
+    """Record replies for synthetic guests, in order, through the normal RSVP path.
+
+    Host only. On a bound chat channel it needs the operator's demo-crew switch,
+    and it never stands in for a player who has a real account on that channel.
+    Everything is checked before anything is written.
+    """
+    if not actor["is_owner"]:
+        raise AppError("not_owner", "only the owner can simulate guest replies")
+    bound = db.setting(conn, "require_channel_context") == "1"
+    if bound and not demo_crew(conn):
+        raise AppError("demo_crew_off",
+                       "a real chat channel is configured and the demo crew is off; "
+                       "guests reply for themselves (operator: reset with --demo-crew)")
+    if not steps:
+        raise AppError("invalid_replies", "give replies as player:in or player:out, comma-separated")
+    r = _round(conn, round_id)
+    channel = db.setting(conn, "trusted_channel", "telegram")
+    players = {}
+    for pid, answer in steps:
+        if answer not in IN_WORDS | OUT_WORDS:
+            raise AppError("invalid_replies", f"{pid}: answer must be in or out")
+        p = conn.execute("SELECT * FROM players WHERE id = ?", (pid,)).fetchone()
+        if not p:
+            raise AppError("unknown_player", f"no player {pid!r}")
+        if pid == r["host_id"] or p["is_owner"]:
+            raise AppError("cannot_simulate_host", "the host answers for themselves")
+        if bound and conn.execute("SELECT 1 FROM identities WHERE channel = ? AND player_id = ?",
+                                  (channel, pid)).fetchone():
+            raise AppError("player_has_real_account",
+                           f"{pid} has a real chat account and must reply themselves")
+        if not conn.execute("SELECT 1 FROM invitations WHERE round_id=? AND player_id=?",
+                            (round_id, pid)).fetchone():
+            raise AppError("not_invited", f"{pid} was not invited to this round")
+        players[pid] = dict(p)
+    done = []
+    for pid, answer in steps:
+        res = respond(conn, players[pid], round_id, answer)["result"]
+        with db.tx(conn):
+            db.audit(conn, actor["id"], "rsvp.simulated", f"round:{round_id}", None,
+                     res["status"], player=pid, answer=answer)
+        done.append({"player": pid, "name": players[pid]["display_name"], "answer": answer,
+                     "status": res["status"], "duplicate": res["duplicate"],
+                     "promoted": res.get("promoted"), "simulated": True})
+    out = status(conn, round_id)
+    out["steps"] = done
+    out["label"] = ("SIMULATED REPLIES: no real person sent these. Seats, waitlist and "
+                    "promotion were decided by the same rules as real replies.")
+    return out
 
 
 def respond(conn, player: dict, round_id: str, answer: str) -> dict:
@@ -311,6 +371,9 @@ def status(conn, round_id: str) -> dict:
         "cancelled": pick("cancelled"),
         "no_reply": pending,
         "seats_open": r["capacity"] - len(confirmed),
+        "simulated_replies_from": sorted({json.loads(a["detail"]).get("player") for a in conn.execute(
+            "SELECT detail FROM audit_log WHERE action = 'rsvp.simulated' AND entity = ?",
+            (f"round:{round_id}",))}),
         "invitation_transports": sorted({i["transport"] for i in conn.execute(
             "SELECT DISTINCT transport FROM invitations WHERE round_id=?", (round_id,))}),
         "pricing": pricing,

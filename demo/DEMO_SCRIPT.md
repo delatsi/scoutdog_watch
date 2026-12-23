@@ -27,7 +27,8 @@ ids visible (do not show `config/channel-identities.json` or the env file).
 Order matters, because Telegram and the terminal walk-through use different
 identity modes and switching resets the demo data:
 
-1. Record **Part 1** first (Telegram mode: `scripts/telegram_setup.sh` already run).
+1. Record **Part 1** first (Telegram mode: `scripts/telegram_setup.sh` already run;
+   with `DEMO_CREW=1` if you are recording Part 1b).
 2. Then run `scripts/reset.sh` and record **Part 2** (terminal mode, guests simulated).
 3. Record **Part 3** last.
 
@@ -43,6 +44,22 @@ identity modes and switching resets the demo data:
 Say "run now" out loud for shot 2 if you trigger it by hand; do not present it
 as the job firing at its weekly time. The evidence that a job fired by itself
 is in `demo/evidence/README.md` (optional two-second insert of that table).
+
+### Part 1b: the crew, on the phone (about 30 seconds, simulated guests)
+
+Needs the demo crew switched on: `DEMO_CREW=1 scripts/telegram_setup.sh` (this
+resets the demo data). Tool-level behaviour is tested (`tests/test_demo_crew.py`);
+**rehearse these four messages from Telegram once before recording.** If they
+work, skip shots 5 to 7 in Part 2 and start Part 2 at shot 8.
+
+| # | Say | Send on the phone | Must be visible |
+|---|---|---|---|
+| 4a | "One word and the crew is invited. My real crew isn't on the bot yet, so in this take the guests are simulated, and the bot says so." | "Yes, invite Alex, Blair, Casey and Devon." | Invitations recorded, "simulated" |
+| 4b | "I hold seat one. Three get in, the fourth waits. The replies are simulated; the seat logic is the real code." | "Simulate the crew replying in this order: Blair in, Alex in, Casey in, Devon in." | Each reply marked simulated; three confirmed, Devon waitlisted |
+| 4c | "A repeat reply changes nothing. Blair drops out and the seat goes to the next in line." | "Simulate Alex replying in a second time, then Blair dropping out." | No change for the repeat; Devon promoted |
+
+Say once, plainly: real guests would reply from their own Telegram accounts;
+that path is built and not yet run with real people.
 
 Optional shot, only if it has worked end to end beforehand: send a booking-app
 screenshot and show the ranked reply ending "Real offers you supplied; price

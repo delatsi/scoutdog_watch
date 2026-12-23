@@ -26,8 +26,8 @@ Look at `transport` in the `invite` result:
   message in the chat for the invited players: course, day and time, price
   each with what it covers, and "Reply IN or OUT". That message is the
   invitation.
-- `simulated`: no chat channel. The messages went to a local outbox and
-  reached nobody. Say so in a few words.
+- `simulated`: the messages went to a local outbox and reached nobody (no chat
+  channel, or the demo crew is on). Say so in a few words.
 
 ## Anyone invited: RSVP
 
@@ -43,7 +43,27 @@ are next in line), or cancelled; if `duplicate` is true, tell them they were
 already down and nothing changed; if `promoted` names someone, say who moved
 up from the waitlist. Finish with who is confirmed now.
 
-Offline demo only (no chat channel, and the owner asks you to simulate a
+## Owner: demo crew (simulated replies)
+
+Only when the owner explicitly asks you to simulate the crew's replies. Give
+the replies in the order the owner said them:
+
+```bash
+sunday-club club simulate --replies blair:in,alex:in,casey:in,devon:in
+sunday-club club simulate --replies alex:in,blair:out
+```
+
+Answer with one line per entry in `steps`, in order, each marked simulated,
+for example "Blair (simulated): in, confirmed". Say when `duplicate` is true
+(already down, nothing changed) and when `promoted` names someone (who moved
+up from the waitlist). Then who is confirmed and who is waitlisted now. Never
+describe a simulated reply as something a person sent.
+
+If it is refused: `demo_crew_off` means guests must reply themselves in the
+chat; `player_has_real_account` means that person has a real account and must
+reply themselves. Say so and simulate nothing else.
+
+Older offline form (no chat channel, and the owner asks you to simulate a
 guest): `sunday-club --channel sim --sender sim-blair club rsvp --answer in`
 (senders `sim-alex`, `sim-blair`, `sim-casey`, `sim-devon`). Run them one at a
 time in the order given, and say the replies were simulated.

@@ -51,5 +51,7 @@ else
 fi
 $OC config validate | clean | tail -1
 DEMO_NOW="${DEMO_NOW:-2026-12-17T09:00:00}"
-sc reset --seed --identities "$IDS" --demo-now "$DEMO_NOW" | grep -E 'identity_mode|channel_identities'
+# DEMO_CREW=1: the host may have the synthetic guests "reply" in the chat (labelled
+# simulated; invitations are then written to the outbox and reach nobody). Off by default.
+sc reset --seed --identities "$IDS" --demo-now "$DEMO_NOW" ${DEMO_CREW:+--demo-crew} | grep -E 'identity_mode|channel_identities|demo_crew'
 echo "next: WITH_OPENCLAW_GATEWAY=1 scripts/start_services.sh ; $OC channels status --probe"

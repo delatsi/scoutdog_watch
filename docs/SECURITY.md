@@ -56,7 +56,7 @@ the denial comes from Landlock, not from Unix permissions.
 | No identity, no action | Once a channel is configured, a request with no channel identity (for example a scheduled run) can read and search but cannot act for anyone (`no_trusted_sender`) |
 | Known accounts only | An id that maps to no player is refused and audited (`unknown_sender`) |
 | Owner-only actions | propose, invite, price change, approval, handoff and trip saving check `is_owner` |
-| Invitations | only to `approved_recipient` players; simulated transport is refused once a real channel is configured |
+| Invitations | only to `approved_recipient` players; simulated transport is refused once a real channel is configured, unless the operator turned the demo crew on (see below) |
 | Seats | host + 3 guests in one write transaction; `PRIMARY KEY (round_id, player_id)`; duplicate RSVPs and repeated proposals are no-ops |
 | Approval | bound to a fingerprint of tee time, price, price basis, fees and the confirmed group; any change invalidates it; a wrong or stale fingerprint approves nothing |
 | Prices | a price change must state its basis (`all_in` or `green_fee`); fees are never added silently |
@@ -141,6 +141,28 @@ not treated as a security boundary.
   network rule (one host, one binary); none exists yet.
 - **Not tested:** resource exhaustion inside the sandbox, kernel escapes,
   multi-tenant isolation between agents.
+
+## Demo crew: simulated replies on a real channel (added Dec 22)
+
+For recording the crew story in a real chat without real guests, the operator
+can seed with `DEMO_CREW=1 scripts/telegram_setup.sh` (`reset --demo-crew`).
+Off by default; with it off nothing changes.
+
+- `club simulate --replies blair:in,alex:out` is host only (`not_owner`,
+  and `guest_rsvp_only` for chat guests). Each reply goes through the same
+  RSVP transaction as a real one, then an `rsvp.simulated` audit row names the
+  host as actor. `club status` lists `simulated_replies_from`.
+- A player who has a real account on the channel cannot be simulated
+  (`player_has_real_account`); the host cannot be simulated. The whole list
+  is checked before anything is written.
+- Invitations in this mode use the `simulated` transport: outbox only, each
+  body prefixed "[SIMULATED MESSAGE: not delivered to anyone]".
+- `--channel`/`--sender` impersonation is still refused (`identity_bound`).
+- The switch is a row in the state database, so the open database-tampering
+  gap (B2) applies: a compromised agent could turn it on. It cannot make a
+  simulated reply look real through the tool, but it could write rows directly.
+- Verified: `tests/test_demo_crew.py` (14 tests). **Not yet verified: an
+  agent turn from Telegram using it.**
 
 ## Private beta admission (added after iteration 2)
 

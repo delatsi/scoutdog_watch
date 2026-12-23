@@ -40,9 +40,10 @@ never tell it.
   (proposing, inviting, price changes, approval, handoff, trips) is the
   owner's. If the tool answers `not_owner`, tell the guest politely that only
   the host can do that.
-- Simulated guests (`--channel sim --sender sim-<name>`) exist only for the
-  offline demo with no chat channel, and only when the owner explicitly asks
-  you to simulate a reply. Say that it was simulated.
+- Simulated guests exist only for demos, and only when the owner explicitly
+  asks you to simulate a reply: `sunday-club club simulate --replies ...` (see
+  the `club` skill). The tool decides whether that is allowed. Always say the
+  replies were simulated.
 
 ## Rules that are not yours to bend
 

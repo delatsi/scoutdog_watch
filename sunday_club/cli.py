@@ -148,9 +148,12 @@ def cmd_reset(conn, args):
                     bound += 1
                 conn.execute("INSERT INTO settings VALUES ('trusted_channel', ?)", (channel,))
                 conn.execute("INSERT INTO settings VALUES ('require_channel_context', '1')")
+            if args.demo_crew:
+                conn.execute("INSERT INTO settings VALUES ('demo_crew', '1')")
         db.audit(conn, "operator", "state.reset", "database", seeded_players=seeded,
-                 channel_identities=bound)
+                 channel_identities=bound, demo_crew=bool(args.seed and args.demo_crew))
     return {"reset": True, "seeded_players": seeded, "channel_identities_bound": bound,
+            "demo_crew": bool(args.seed and args.demo_crew),
             "identity_mode": "channel-bound" if bound else "local (simulated guests allowed)",
             "note": "All players are synthetic names."}
 
@@ -411,12 +414,27 @@ def _round_id(conn, args) -> str:
 def cmd_club_invite(conn, args):
     players = [util.check_id(p.strip(), "player id") for p in args.players.split(",") if p.strip()]
     transport = args.transport or (
-        "agent_channel" if db.setting(conn, "require_channel_context") == "1" else "simulated")
+        "agent_channel" if db.setting(conn, "require_channel_context") == "1"
+        and not rsvp.demo_crew(conn) else "simulated")
     return rsvp.invite(conn, actor(conn, args), _round_id(conn, args), players, transport)
 
 
 def cmd_club_rsvp(conn, args):
     return rsvp.respond(conn, actor(conn, args), _round_id(conn, args), args.answer)
+
+
+def cmd_club_simulate(conn, args):
+    """Demo crew: the host has synthetic guests reply, e.g. --replies blair:in,alex:out."""
+    steps = []
+    for part in (args.replies or "").split(","):
+        if not part.strip():
+            continue
+        pid, sep, answer = part.strip().partition(":")
+        if not sep or not answer.strip():
+            raise AppError("invalid_replies",
+                           "give replies as player:in or player:out, comma-separated")
+        steps.append((util.check_id(pid.strip().lower(), "player id"), answer.strip().lower()))
+    return rsvp.simulate(conn, actor(conn, args), _round_id(conn, args), steps)
 
 
 def cmd_club_status(conn, args):
@@ -624,7 +642,7 @@ def build_parser() -> Parser:
         s.add_argument("--walking", action="store_true")
         s.add_argument("--provider", default="fixture")
 
-    s = sub.add_parser("reset"); s.add_argument("--seed", action="store_true"); s.add_argument("--demo-now"); s.add_argument("--identities"); s.set_defaults(fn=cmd_reset)
+    s = sub.add_parser("reset"); s.add_argument("--seed", action="store_true"); s.add_argument("--demo-now"); s.add_argument("--identities"); s.add_argument("--demo-crew", action="store_true"); s.set_defaults(fn=cmd_reset)
     s = sub.add_parser("whoami"); s.set_defaults(fn=cmd_whoami)
 
     play = sub.add_parser("play").add_subparsers(dest="sub", required=True, parser_class=Parser)
@@ -660,6 +678,9 @@ def build_parser() -> Parser:
     s.add_argument("--transport"); s.set_defaults(fn=cmd_club_invite)
     s = club.add_parser("rsvp"); s.add_argument("--round")
     s.add_argument("--answer", required=True); s.set_defaults(fn=cmd_club_rsvp)
+    s = club.add_parser("simulate"); s.add_argument("--round")
+    s.add_argument("--replies", required=True, help="player:in|out, comma-separated, in order")
+    s.set_defaults(fn=cmd_club_simulate)
     s = club.add_parser("status"); s.add_argument("--round"); s.set_defaults(fn=cmd_club_status)
     s = club.add_parser("set-price"); s.add_argument("--round")
     s.add_argument("--price-usd", required=True)
